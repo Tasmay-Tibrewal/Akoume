@@ -1,338 +1,734 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Akoume</title>
-  <meta name="description" content="Akoume - Voices Heard, Hearts Healed. Resources, repository, and community to support mental well-being." />
-  <link rel="canonical" href="https://akoume.in/" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akoume: Voices heard, hearts healed</title>
+<meta name="claude:search" content="Akoume is a student-founded mental health community from IIT Kharagpur. One clean white and green page with a sticky section bar and a slowly changing gallery of green and blue swirling paintings in the hero. It connects people to psychologists, runs peer circles, grief circles, meetups and local activities, lists helplines, shares member stories and voices, and has a small endless-runner game called Leafy Leap. A peer support and wellbeing website.">
+<meta name="description" content="Akoume: voices heard, hearts healed. A student-founded community for mental well-being, with a psychologist directory, helplines, stories and peer support circles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --soft:#F2F8F4; --soft-2:#E6F2EA; --line:#E1ECE5; --text:#1C2A23; --muted:#5B6B63;
+  --green:#2E7D5B; --green-ink:#FFFFFF; --green-tint:#D7EEDF; --warn:#FFF4DC; --warn-ink:#5A4410;
+  --font:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --barH:56px;
+  color-scheme: light only;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:var(--headH,140px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--font);margin:0;letter-spacing:-.015em;color:var(--text)}
+h1{font-size:clamp(2.4rem,5.6vw,3.8rem);font-weight:600;line-height:1.08}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;line-height:1.15}
+h3{font-size:1.15rem;font-weight:600;line-height:1.3}
+p{margin:0 0 1em;max-width:64ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--bg);padding:8px 12px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/img/akoume logo4.png" />
-  <link rel="stylesheet" href="assets/css/base.css" />
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.65em 1.25em;border-radius:12px;border:0;font:600 1rem/1 var(--font);cursor:pointer;text-decoration:none;background:var(--green);color:var(--green-ink)}
+.btn.ghost{background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Akoume" />
-  <meta property="og:description" content="Voices Heard, Hearts Healed. A compassionate community for mental well-being." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://akoume.in/" />
-  <meta property="og:image" content="https://akoume.in/assets/img/cover-2.jpg" />
+/* top: crisis line + brand + always-visible section bar */
+.crisis{background:var(--soft-2);color:var(--text);font-size:.9rem}
+.crisis .wrap{padding:7px 0;text-align:center}
+.crisis a{font-weight:600}
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--bg)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand svg{width:28px;height:28px}
+.brandrow .btn{min-height:40px;padding:.5em 1em;font-size:.95rem}
+.secbar{position:relative}
+.secbar ol{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.secbar ol::-webkit-scrollbar{display:none}
+.secbar a{display:block;white-space:nowrap;scroll-snap-align:start;padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;background:var(--soft)}
+.secbar a:hover{color:var(--text)}
+.secbar a[aria-current="true"]{background:var(--green);color:var(--green-ink)}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--green);width:0}
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Akoume" />
-  <meta name="twitter:description" content="Voices Heard, Hearts Healed. A compassionate community for mental well-being." />
-  <meta name="twitter:image" content="https://akoume.in/assets/img/cover-2.jpg" />
+/* sections */
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.sechead p{margin:10px 0 0}
+.count{font-size:.9rem;color:var(--muted)}
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ES2SW6WPST"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-ES2SW6WPST');
-  </script>
+/* hero */
+.hero{padding:72px 0 64px}
+.hero .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.hero .lead{margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media (max-width:820px){.hero .hgrid{grid-template-columns:1fr;gap:28px}}
+
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.quick a{display:block;padding:16px 18px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.quick a:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.quick b{display:block;font-weight:600}
+.quick span{color:var(--muted);font-size:.93rem}
+@media (max-width:720px){.quick{grid-template-columns:1fr}}
+
+/* impact */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat{padding:22px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.stat b{display:block;font-size:2.4rem;font-weight:600;line-height:1;color:var(--green)}
+.stat span{display:block;margin-top:8px;color:var(--muted)}
+.stat.todo{background:var(--soft);box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--green) 40%,transparent);outline-offset:-1.5px}
+.stat.todo b{color:var(--muted)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+.campuses{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.campuses li{padding:6px 12px;border-radius:999px;background:var(--soft-2);font-size:.93rem;font-weight:500}
+.report{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:28px;padding:24px;border-radius:16px;background:var(--green-tint)}
+.report p{margin:6px 0 0}
+@media (max-width:640px){.report{grid-template-columns:1fr}}
+.press{margin-top:14px;padding:22px 24px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);outline:1.5px dashed color-mix(in srgb,var(--green) 40%,transparent);outline-offset:-1.5px}
+.press .src{font-size:.9rem;color:var(--muted)}
+.press q{display:block;margin:6px 0 10px;font-size:1.25rem;font-weight:600;quotes:"“" "”"}
+
+/* directory + helplines */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);font:500 .93rem var(--font);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--green-ink);box-shadow:none}
+.search{flex:1 1 220px;min-height:42px;padding:8px 14px;border-radius:12px;border:0;background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);font:400 1rem var(--font)}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pro{display:grid;grid-template-columns:52px 1fr;gap:12px 14px;padding:18px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--soft-2);display:grid;place-items:center;font-weight:600;color:var(--green)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pro .role{color:var(--muted);font-size:.93rem}
+.pro dl{grid-column:1/-1;display:grid;grid-template-columns:96px 1fr;gap:2px 10px;margin:0;font-size:.95rem}
+.pro dt{color:var(--muted)}.pro dd{margin:0}
+.pro .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.pro .acts a{font-weight:600;font-size:.93rem;text-decoration:none;padding:6px 12px;border-radius:10px;background:var(--soft)}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--green-tint);color:var(--text);font-size:.8rem;font-weight:600}
+.empty{padding:24px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.lines{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:1fr 1.5fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.line .hrs{font-size:.9rem;color:var(--muted)}
+.line p{margin:0;color:var(--muted);font-size:.95rem}
+.line .call{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.line .call a{white-space:nowrap;text-decoration:none;font-weight:600;padding:7px 12px;border-radius:10px;background:var(--soft)}
+.line.featured{background:var(--green-tint);box-shadow:none}
+.line.featured .call a{background:var(--green);color:var(--green-ink)}
+@media (max-width:760px){.line{grid-template-columns:1fr}.line .call{justify-content:flex-start}}
+.more{display:flex;margin:16px auto 0}
+.note{margin-top:16px;font-size:.92rem;color:var(--muted)}
+
+/* library */
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+@media (max-width:520px){.stories{grid-template-columns:1fr 1fr}}
+.storyc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text);font-weight:500}
+.storyc:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.storyc span{color:var(--green);font-size:.9rem;font-weight:600;white-space:nowrap}
+
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.voice{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.voice q{font-size:1.06rem;quotes:"“" "”"}
+.voice .who{font-size:.92rem;color:var(--muted)}
+.voice.partner{background:var(--green-tint);box-shadow:none}
+.voice.todo{outline:1.5px dashed color-mix(in srgb,var(--green) 40%,transparent);outline-offset:-1.5px}
+@media (max-width:820px){.voices{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.timeline li{display:grid;grid-template-columns:84px 1fr;gap:12px}
+.timeline .when{font-weight:600;color:var(--green)}
+.timeline .todo{color:var(--muted);font-style:italic}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.founders{padding:40px 0;border-bottom:0}
+.person{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.person .avatar{width:56px;height:56px;flex:none}
+.person div p{margin:0;font-size:.92rem;color:var(--muted)}
+@media (max-width:820px){.team{grid-template-columns:1fr}}
+
+/* join */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ways li{padding:18px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.ways b{display:block;margin-bottom:2px}
+form.stack{display:grid;gap:12px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-weight:500;font-size:.93rem}
+input,textarea{width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);font:400 1rem var(--font)}
+textarea{min-height:110px;resize:vertical}
+.ok{color:var(--green);font-weight:600;font-size:.95rem}
+@media (max-width:820px){.join{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
+
+footer{padding:36px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:.92rem;color:var(--muted)}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);font-size:1.2rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* photos */
+.brand img{width:34px;height:auto}
+.hero-fig{margin:0;border-radius:24px;overflow:hidden;background:var(--soft);aspect-ratio:1/1}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.ways6{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.way{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.way img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.way div{padding:14px 16px 16px}
+.way b{display:block;font-weight:600;font-size:1.05rem}
+.way span{color:var(--muted);font-size:.93rem}
+.way:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+@media (max-width:820px){.ways6{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ways6{gap:10px}.way div{padding:10px 12px 12px}.way span{font-size:.85rem}}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.logos li{display:grid;justify-items:center;gap:8px;padding:16px 10px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;font-size:.85rem;font-weight:500}
+.logos img{height:54px;width:auto;object-fit:contain}
+@media (max-width:720px){.logos{grid-template-columns:repeat(3,1fr)}}
+.storyc{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow:hidden;border:0;width:100%;font:inherit;text-align:left;cursor:pointer}
+.storyc img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--soft)}
+.storyc .t{display:flex;justify-content:space-between;gap:10px;padding:12px 14px}
+.about-fig{margin:22px 0 0;border-radius:18px;overflow:hidden}
+.about-fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.about-fig figcaption{font-size:.85rem;color:var(--muted);padding-top:6px}
+
+.storyc .t{color:var(--text);font-weight:500}
+.storyc .t span{color:var(--green)}
+.news-img{width:100%;max-width:220px;border-radius:12px}
+
+
+/* voices carousel */
+.carousel{position:relative;padding:40px clamp(20px,5vw,64px) 28px;border-radius:24px;background:var(--soft)}
+.slide{display:none;margin:0;text-align:center}
+.slide.on{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.slide blockquote{margin:0 auto;max-width:34ch;font-size:clamp(1.25rem,2.6vw,1.85rem);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.slide blockquote::before{content:"“"}.slide blockquote::after{content:"”"}
+.slide .stitle{margin:0 auto 14px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);max-width:none}
+.slide figcaption{margin-top:18px;color:var(--muted)}
+.slide.todo blockquote{color:var(--muted)}
+.cctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.cbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:1.4rem;line-height:1;color:var(--text);cursor:pointer}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--green);width:26px;border-radius:6px}
+/* psychologist pages */
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
+.pager button{min-width:40px;height:40px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:600 .95rem var(--font);color:var(--text);cursor:pointer}
+.pager button[aria-current="page"]{background:var(--green);color:var(--green-ink);box-shadow:none}
+.pager button:disabled{opacity:.4;cursor:default}
+
+/* story reader */
+.reader{width:min(780px,100% - 24px);max-height:min(90vh,100% - 24px);padding:0;border:0;border-radius:22px;background:rgba(255,255,255,.97);color:var(--text);box-shadow:0 24px 70px rgba(28,42,35,.22);overflow:hidden}
+.reader[open]{display:flex;flex-direction:column;animation:rIn .25s ease}
+@keyframes rIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reader::backdrop{background:rgba(242,248,244,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92)}
+.rkicker{font-size:.9rem;color:var(--muted);font-weight:500}
+.rclose{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--soft);color:var(--text);font:600 .95rem var(--font);cursor:pointer}
+.rbody{overflow-y:auto;padding:26px clamp(20px,5vw,48px) 34px;overscroll-behavior:contain}
+.rbody h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.2}
+.rmeta{margin:10px 0 18px;color:var(--muted);font-size:.95rem}
+.rhero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--soft)}
+.prose{margin-top:22px;font-size:1.08rem;line-height:1.75}
+.prose p{margin:0 0 1.1em;max-width:none}
+.prose ol,.prose ul{margin:0 0 1.1em;padding-left:1.3em}
+.prose li{margin-bottom:.5em}
+.prose strong{font-weight:600}
+.prose blockquote{margin:0 0 1.1em;padding:4px 0 4px 18px;border-left:3px solid var(--green);color:var(--text);font-style:italic}
+.rnext{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.rnext .btn{text-align:left;line-height:1.3}
+body.reading{overflow:hidden}
+.storyc .by{display:block;padding:0 14px 12px;margin-top:-6px;font-size:.84rem;color:var(--muted)}
+
+/* polish: eyebrows, offerings, circles, game, advisor */
+.eyebrow{margin:0 0 8px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+.core{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.corecard{display:grid;grid-template-columns:42% 1fr;border-radius:20px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.corecard img{width:100%;height:100%;object-fit:cover;min-height:230px}
+.corecard div{padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.corecard p{margin:0;color:var(--muted);font-size:.96rem}
+.corecard .tagline{font-size:.8rem;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.06em}
+.corecard .go{margin-top:auto;color:var(--green);font-weight:600}
+.corecard:hover,.mini:hover{box-shadow:inset 0 0 0 1.5px var(--green)}
+.minor{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.mini{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--text)}
+.mini img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.mini b{display:block;font-weight:600}
+.mini span{font-size:.88rem;color:var(--muted)}
+@media (max-width:860px){.core{grid-template-columns:1fr}.minor{grid-template-columns:1fr}}
+@media (max-width:520px){.corecard{grid-template-columns:1fr}.corecard img{min-height:0;aspect-ratio:16/9}}
+.circlegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ccard{padding:20px;border-radius:16px;background:var(--soft);}
+.ccard h3{margin-bottom:6px}
+.ccard p{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.circlegrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.circlegrid{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+.steps div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.steps b{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--green);color:var(--green-ink);font-weight:600}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+section.sub{padding-top:0}
+.game{margin-top:26px;max-width:500px;border-radius:18px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);padding:12px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-size:.92rem}
+.ghead span{color:var(--muted);font-variant-numeric:tabular-nums}
+#gCanvas{display:block;width:100%;height:170px;border-radius:12px;cursor:pointer;touch-action:manipulation;outline-offset:2px}
+.ghint{font-size:.86rem;color:var(--muted);padding:8px 2px 0}
+.person .avatar{font-weight:600}
+
+/* hero visual: a slow, drifting gallery of the site's own paintings */
+.hero-vis{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-top:8px;justify-self:center;border-radius:28px;overflow:hidden;background:#DCEFE3;box-shadow:0 24px 60px rgba(28,42,35,.14)}
+.hero-vis .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:gallery 60s infinite}
+@keyframes gallery{0%{opacity:0;transform:scale(1.12) translate(1.5%,1%)}2.5%{opacity:1}10%{opacity:1}12.5%{opacity:0;transform:scale(1) translate(0,0)}100%{opacity:0}}
+@media (max-width:820px){.hero-vis{max-width:440px}}
+@media (prefers-reduced-motion:reduce){.hero-vis .art{animation:none}.hero-vis .art:first-child{opacity:1}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container nav" role="navigation" aria-label="Primary">
-      <a href="https://akoume.in/" class="brand" aria-label="Akoume home">
-        <img src="assets/img/akoume logo2.png" alt="Akoume logo" width="110" height="65" />
-        <span class="brand-title text-sm visually-hidden">Akoume</span>
-      </a>
-
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" data-nav-toggle>
-        <img data-nav-toggle-icon src="assets/img/Hamburger_icon.svg" alt="" width="28" height="28" />
-      </button>
-
-      <nav class="nav-links" data-nav-links>
-        <a href="https://akoume.in/">Home</a>
-        <a href="https://akoume.in/about/">About</a>
-        <div class="dropdown" data-dropdown>
-          <a class="dropdown-toggle" href="#work-text" aria-expanded="false" aria-haspopup="true"><span class="res-label-desktop">Resources</span><span class="res-label-mobile">Resources (Overview)</span> <span class="caret">↓</span></a>
-          <div class="dropdown-menu" role="menu">
-            <a class="dropdown-item" href="#work-text">Overview</a>
-            <a class="dropdown-item" href="https://akoume.in/repository/"><strong>Repository (Main)</strong></a>
-            <div class="dropdown-sep" role="separator"></div>
-            <a class="dropdown-item" href="https://akoume.in/repository/#healing-groves">Psychologists</a>
-            <a class="dropdown-item" href="https://akoume.in/repository/#mindful-meadows">Blogs</a>
-            <a class="dropdown-item" href="https://akoume.in/repository/#whispering-winds">Podcasts & Videos</a>
-            <a class="dropdown-item" href="https://akoume.in/repository/#serenity-leaves">Newsletter</a>
-            <a class="dropdown-item" href="https://akoume.in/repository/#calm-waters">Helplines</a>
-          </div>
-        </div>
-        <a href="https://forms.gle/viMwzZWjSicmLdxu7" target="_blank" rel="noopener">Volunteer</a>
-        <a href="#contact-us">Contact</a>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="crisis" role="note"><div class="wrap">Need help right now? Call <a href="tel:14416">Tele-MANAS 14416</a> (free, 24/7) or <a href="tel:112">112</a> in an emergency.</div></div>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="#home"><img src="assets/img/opt/lotus.jpg" alt="" width="34" height="23">Akoume</a>
+      <a class="btn" href="#helplines">Get help now</a>
     </div>
-  </header>
+    <nav class="secbar" aria-label="Sections">
+      <ol>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#what-we-do">What we do</a></li>
+        <li><a href="#find-support">Find support</a></li>
+        <li><a href="#circles">Join a circle</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#stories-voices">Stories and voices</a></li>
+        <li><a href="#join">Get involved</a></li>
+      </ol>
+      <div class="progress" id="progress"></div>
+    </nav>
+  </div>
+</header>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container grid grid-2">
-        <div class="content">
-          <p class="eyebrow text-sm">Akoume</p>
-          <h1 class="display-1 mt-1">Voices Heard, Hearts <strong>Healed</strong>.</h1>
-          <p class="lead mt-2">
-            At Akoume, we stand by you through challenging moments and provide unwavering support in navigating mental health.
-            We foster a compassionate community where you can find solace, encouragement, and empathy.
-          </p>
-          <div class="mt-3">
-            <a class="btn btn-primary" href="https://akoume.in/repository/">Repository</a>
-          </div>
-        </div>
-        <div class="hero-illustration">
-          <img src="assets/img/cover-2.jpg" alt="Gentle, calming nature scene in greens and aquas, reflecting healing and support." loading="eager" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Trusted Campuses -->
-    <section class="trusted-partners" aria-labelledby="trusted-title">
-      <div class="container">
-        <h2 id="trusted-title" class="display-2 center">Trusted Campuses</h2>
-        <div class="logo-row mt-2" role="list" aria-label="Partner institutes">
-          <div class="logo-item" role="listitem" aria-label="IIT Kharagpur">
-            <img src="assets/img/iit-kgp.png" alt="IIT Kharagpur" />
-          </div>
-          <div class="logo-item" role="listitem" aria-label="IIT (BHU) Varanasi">
-            <img src="assets/img/iit-bhu.png" alt="IIT (BHU) Varanasi" />
-          </div>
-          <div class="logo-item" role="listitem" aria-label="IIT (ISM) Dhanbad">
-            <img src="assets/img/iit-ism-dhanbad.png" alt="IIT (ISM) Dhanbad" />
-          </div>
-          <div class="logo-item" role="listitem" aria-label="IIIT Jabalpur">
-            <img src="assets/img/iiit-jabalpur.png" alt="IIIT Jabalpur" />
-          </div>
-          <div class="logo-item" role="listitem" aria-label="Amrita Vishwa Vidyapeetham">
-            <img src="assets/img/amrita-vishwa-vidyapeetham.png" alt="Amrita Vishwa Vidyapeetham" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resources -->
-    <section id="work-text">
-      <div class="container">
-        <h2 class="display-2 center">Resources</h2>
-        <p class="center muted mt-1">
-          We offer a variety of services to help you with your mental health needs. (Tap/click a card)
-        </p>
-
-        <div class="resource-grid mt-3">
-          <!-- Sanctuary Circle -->
-          <a class="resource-card card-hover" href="https://chat.whatsapp.com/JfQlYsGDxFM1I9syLnRsVP" target="_blank" rel="noopener" aria-label="Sanctuary Circle WhatsApp Community">
-            <div class="media" style="background-image:url('assets/img/letter.png');"></div>
-            <div class="overlay">
-              <p class="title">Sanctuary Circle</p>
-              <p class="desc">Community WhatsApp group with weekly or bi-weekly meetups.</p>
-            </div>
-          </a>
-
-          <!-- Healing Grove -->
-          <a class="resource-card card-hover" href="https://akoume.in/repository/#healing-groves" aria-label="Healing Grove Professionals List">
-            <div class="media" style="background-image:url('assets/img/steps.jpg');"></div>
-            <div class="overlay">
-              <p class="title">Healing Grove</p>
-              <p class="desc">Directory of psychologists and mental health professionals.</p>
-            </div>
-          </a>
-
-          <!-- Whispering Winds -->
-          <a class="resource-card card-hover" href="https://akoume.in/repository/#whispering-winds" aria-label="Whispering Winds Expert Conversations">
-            <div class="media" style="background-image:url('assets/img/echo.jpg');"></div>
-            <div class="overlay">
-              <p class="title">Whispering Winds</p>
-              <p class="desc">Short expert conversations in podcast-style snippets.</p>
-            </div>
-          </a>
-
-          <!-- Mindful Meadows -->
-          <a class="resource-card card-hover" href="https://akoume.in/repository/#mindful-meadows" aria-label="Mindful Meadows Healing Stories">
-            <div class="media" style="background-image:url('assets/img/ripples.jpg');"></div>
-            <div class="overlay">
-              <p class="title">Mindful Meadows</p>
-              <p class="desc">Blogs and healing stories on mental well-being.</p>
-            </div>
-          </a>
-
-          <!-- Calm Waters -->
-          <a class="resource-card card-hover" href="https://akoume.in/repository/#calm-waters" aria-label="Calm Waters Helplines">
-            <div class="media" style="background-image:url('assets/img/calm_waters.png');"></div>
-            <div class="overlay">
-              <p class="title">Calm Waters</p>
-              <p class="desc">Curated helplines for urgent support and guidance.</p>
-            </div>
-          </a>
-
-          <!-- Serenity Leaves -->
-          <a class="resource-card card-hover" href="https://akoume.in/repository/#serenity-leaves" aria-label="Serenity Leaves Newsletter">
-            <div class="media" style="background-image:url('assets/img/whispers.jpg');"></div>
-            <div class="overlay">
-              <p class="title">Serenity Leaves</p>
-              <p class="desc">Weekly newsletter with helpful articles and tips.</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact-us" class="contact">
-      <div class="container">
-        <div class="panel shadow">
-          <div>
-            <h2 class="display-2">Contact Us</h2>
-            <p class="mt-1 text-lg">
-              At Akoume, derived from the Greek for "we listen", we are committed to a safe, empathetic space where
-              individuals are heard, understood, and supported.
-            </p>
-            <p class="mt-2 text-lg">
-              <strong>Volunteer for a cause,</strong> <a class="link" href="https://forms.gle/viMwzZWjSicmLdxu7" target="_blank" rel="noopener">fill this form</a> to join us.
-            </p>
-
-            <div class="mt-2">
-              <p class="text-lg">
-                <strong>Mail:</strong>
-                &nbsp;<a class="link" href="mailto:care.akoume@gmail.com" target="_blank" rel="noopener">care.akoume@gmail.com</a>
-                <button type="button" class="copy-chip" data-copy="care.akoume@gmail.com" aria-label="Copy email address">
-                  <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="white" aria-hidden="true"><path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5Z"/><path d="M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1h-.5Z"/></svg>
-                  <svg class="icon-tick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="white" aria-hidden="true"><path d="M13.485 1.929a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06 0l-3-3a.75.75 0 1 1 1.06-1.06l2.47 2.47 6.97-6.97a.75.75 0 0 1 1.06 0z"/></svg>
-                </button>
-              </p>
-              <p class="text-lg mt-1">
-                <strong>Phone:</strong>
-                &nbsp;+91&nbsp;964&nbsp;745&nbsp;3255
-                <button type="button" class="copy-chip" data-copy="+91 964 745 3255" aria-label="Copy phone number">
-                  <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="white" aria-hidden="true"><path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5Z"/><path d="M3.5 2a.5.5 0 0 0-.5.5v12a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-12a.5.5 0 0 0-.5-.5H12a.5.5 0 0 1 0-1h.5A1.5 1.5 0 0 1 14 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 14.5v-12A1.5 1.5 0 0 1 3.5 1H4a.5.5 0 0 1 0 1h-.5Z"/></svg>
-                  <svg class="icon-tick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="white" aria-hidden="true"><path d="M13.485 1.929a.75.75 0 0 1 0 1.06l-7.5 7.5a.75.75 0 0 1-1.06 0l-3-3a.75.75 0 1 1 1.06-1.06l2.47 2.47 6.97-6.97a.75.75 0 0 1 1.06 0z"/></svg>
-                </button>
-              </p>
-
-              <div class="social mt-2">
-                <a aria-label="LinkedIn" href="https://www.linkedin.com/company/akoume-me" target="_blank" rel="noopener">
-                  <img src="assets/img/linkedin.png" width="24" height="24" alt="LinkedIn" />
-                </a>
-                <a aria-label="Instagram" href="https://www.instagram.com/akoume.me/" target="_blank" rel="noopener">
-                  <img src="assets/img/instagram.png" width="24" height="24" alt="Instagram" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contact form -->
-          <div>
-            <form id="contact-form" class="mail-form-form" action="https://docs.google.com/forms/d/1NfzUWVcXlyMHrCBxN5lLuCqWAR9AV21WAC86tu_n5l0/formResponse" method="post" target="formTargetContact" data-form-id="contact-form">
-              <div class="form-row">
-                <div class="field">
-                  <label for="first-name">First Name</label>
-                  <input class="inputbox" id="first-name" name="entry.2005620554" type="text" autocomplete="given-name" required />
-                </div>
-                <div class="field">
-                  <label for="last-name">Last Name</label>
-                  <input class="inputbox" id="last-name" name="entry.478913973" type="text" autocomplete="family-name" required />
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="email">Email Id</label>
-                <input class="inputbox" id="email" name="entry.1045781291" type="email" autocomplete="email" required />
-              </div>
-
-              <div class="field">
-                <label for="phone">Phone</label>
-                <input class="inputbox" id="phone" name="entry.1166974658" type="tel" autocomplete="tel" />
-              </div>
-
-              <div class="field">
-                <label for="subject">Subject</label>
-                <input class="inputbox" id="subject" name="entry.839337160" type="text" autocomplete="off" required />
-              </div>
-
-              <div class="field">
-                <label for="message">Message</label>
-                <textarea class="inputbox" id="message" name="entry.886239347" autocomplete="off" required></textarea>
-              </div>
-
-              <button class="btn btn-primary-ghost" type="submit">Submit</button>
-            </form>
-
-            <!-- Hidden iframe for success/reset -->
-            <iframe name="formTargetContact" id="formTargetContact" data-form-target data-form-id="contact-form" style="display:none;" title="Hidden"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="brand">
-          <img src="assets/img/akoume logo3.png" alt="Akoume">
-          <div>
-            <span class="brand-title">Akoume</span>
-            <p class="footer-lead">We hear you. We see you. We're here for you.<br><br>
-            <a href="mailto:care.akoume@gmail.com">care.akoume@gmail.com</a><br>
-            <a href="tel:+919647453255">+91 964 745 3255</a></p>
-          </div>
-      </div>
-
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="https://akoume.in/">Home</a>
-        <a href="https://akoume.in/about/">About</a>
-        <a href="https://akoume.in/#work-text">Resources</a>
-        <a href="https://akoume.in/repository/">Repository</a>
-        <a href="https://akoume.in/repository/#mindful-meadows">Blogs</a>
-        <a href="https://akoume.in/repository/#whispering-winds">Videos</a>
-        <a href="https://akoume.in/repository/#serenity-leaves">Newsletter</a>
-        <a href="https://akoume.in/repository/#calm-waters">Helplines</a>
-        <a href="https://forms.gle/viMwzZWjSicmLdxu7" target="_blank" rel="noopener">Volunteer</a>
-        <a href="https://akoume.in/#contact-us">Contact</a>
-      </nav>
-
-      <div class="social" aria-label="Social media">
-        <a aria-label="LinkedIn" href="https://www.linkedin.com/company/akoume-me" target="_blank" rel="noopener">
-          <img src="assets/img/linkedin.png" width="24" height="24" alt="LinkedIn" />
-        </a>
-        <a aria-label="Instagram" href="https://www.instagram.com/akoume.me/" target="_blank" rel="noopener">
-          <img src="assets/img/instagram.png" width="24" height="24" alt="Instagram" />
-        </a>
+<main id="main">
+<section class="hero" id="home" data-label="Home">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Voices heard, hearts healed.</h1>
+      <p class="lead">Akoume means “we listen” in Greek. We match people with psychologists, run peer circles and meetups where people find comfort in others who understand, and organise small local activities that help those circles and their communities.</p>
+      <div class="ctas"><a class="btn" href="#find-support">Find a psychologist</a><a class="btn ghost" href="#circles">Join a circle</a></div>
+      <div class="game" id="game">
+        <div class="ghead"><b>Take a little break</b><span id="gScore">Score 0 · Best 0</span></div>
+        <canvas id="gCanvas" tabindex="0" aria-label="Leafy Leap: tap, click or press Space to jump over thorns and collect dewdrops"></canvas>
+        <div class="ghint" id="gHint">Tap, click or press Space to jump. Hop the thorns, catch the dewdrops.</div>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <small>© 2025 Akoume. All rights reserved.</small>
-        <small>Last updated on Aug 26 2025. IIT Kharagpur</small>
-      </div>
+    <div class="hero-vis" aria-hidden="true">
+      <img class="art" src="assets/img/opt/art1.jpg" alt="" style="animation-delay:0s">
+      <img class="art" src="assets/img/opt/art2.jpg" alt="" loading="lazy" style="animation-delay:6s">
+      <img class="art" src="assets/img/opt/art3.jpg" alt="" loading="lazy" style="animation-delay:12s">
+      <img class="art" src="assets/img/opt/art4.jpg" alt="" loading="lazy" style="animation-delay:18s">
+      <img class="art" src="assets/img/opt/art5.jpg" alt="" loading="lazy" style="animation-delay:24s">
+      <img class="art" src="assets/img/opt/art6.jpg" alt="" loading="lazy" style="animation-delay:30s">
+      <img class="art" src="assets/img/opt/art7.jpg" alt="" loading="lazy" style="animation-delay:36s">
+      <img class="art" src="assets/img/opt/art8.jpg" alt="" loading="lazy" style="animation-delay:42s">
+      <img class="art" src="assets/img/opt/art9.jpg" alt="" loading="lazy" style="animation-delay:48s">
+      <img class="art" src="assets/img/opt/art10.jpg" alt="" loading="lazy" style="animation-delay:54s">
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Inline SVG filter definitions for brand duotone (preserves detail on filled logos) -->
-  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
-    <defs>
-      <filter id="ak-brand-mono" color-interpolation-filters="sRGB">
-        <!-- Convert to luminance -->
-        <feColorMatrix type="matrix" values="
-          0.2126 0.7152 0.0722 0 0
-          0.2126 0.7152 0.0722 0 0
-          0.2126 0.7152 0.0722 0 0
-          0       0      0      1 0" />
-        <!-- Duotone map: dark -> brand (#3a9381), light -> white -->
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues="0.227 1"/>
-          <feFuncG type="table" tableValues="0.576 1"/>
-          <feFuncB type="table" tableValues="0.506 1"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
+<section class="alt" id="what-we-do" data-label="What we do">
+  <div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">What we do</p><h2>Professional help and a circle of people who get it</h2></div></div>
+    <div class="core">
+      <a class="corecard" href="#find-support"><img src="assets/img/opt/grove.jpg" alt="" loading="lazy"><div><span class="tagline">Psychologist connects</span><h3>We help you find the right professional</h3><p>A directory of psychologists with fees, experience and availability, including free and flexible-fee options, so taking the first step is easier.</p><span class="go">Find a psychologist →</span></div></a>
+      <a class="corecard" href="#circles"><img src="assets/img/opt/circle.jpg" alt="" loading="lazy"><div><span class="tagline">Peer circles and meetups</span><h3>We bring people together</h3><p>Peer circles, grief circles and regular meetups where people share, listen and find comfort among others who understand.</p><span class="go">Join a circle →</span></div></a>
+    </div>
+    <div class="minor">
+      <a class="mini" href="#circles"><img src="assets/img/opt/meadows.jpg" alt="" loading="lazy"><div><b>Local activities</b><span>Small activities that help our circles and their communities</span></div></a>
+      <a class="mini" href="#helplines"><img src="assets/img/opt/waters.jpg" alt="" loading="lazy"><div><b>Helplines</b><span>Free, 24/7 numbers for urgent support</span></div></a>
+      <a class="mini" href="#stories-voices"><img src="assets/img/opt/about.jpg" alt="" loading="lazy"><div><b>Stories</b><span>What our members write and share</span></div></a>
+    </div>
+  </div>
+</section>
 
-  <script src="assets/js/main.js" defer></script>
+
+<section id="find-support" data-label="Find support">
+  <div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Find support</p><h2>Talk to a psychologist</h2></div><div class="count" id="proCount"></div></div>
+    <div class="tools" role="group" aria-label="Filter professionals">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="free" aria-pressed="false">Free</button>
+      <button class="chip" data-f="flex" aria-pressed="false">Flexible fees</button>
+      <button class="chip" data-f="u800" aria-pressed="false">Up to ₹800</button>
+      <button class="chip" data-f="weekend" aria-pressed="false">Weekends</button>
+      <input class="search" id="proSearch" type="search" placeholder="Search by name or role" aria-label="Search professionals">
+    </div>
+    <div class="dir" id="dir"></div>
+    <nav class="pager" id="pager" aria-label="Pages of professionals"></nav>
+  </div>
+</section>
+
+<section class="sub" id="helplines" data-label="Find support" data-nav="find-support">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Need help right now?</h2><p class="muted">If you need to talk to someone right now. Tap a number to call.</p></div></div>
+    <div class="tools" role="group" aria-label="Filter helplines">
+      <button class="chip" data-h="all" aria-pressed="true">All</button>
+      <button class="chip" data-h="247" aria-pressed="false">Open 24/7</button>
+      <input class="search" id="lineSearch" type="search" placeholder="Search helplines" aria-label="Search helplines">
+    </div>
+    <div class="lines" id="lines"></div>
+    <button class="btn ghost more" id="lineMore" type="button" hidden>Show all</button>
+    <p class="note">If a line doesn’t connect, call Tele-MANAS on 14416 (free, 24/7), or 112 in an emergency.</p>
+  </div>
+</section>
+
+<section class="alt" id="circles" data-label="Join a circle">
+  <div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Join a circle</p><h2>You don’t have to carry it alone</h2><p class="muted" style="margin-top:10px">Our circles are small, friendly and judgement-free. Listening counts as much as talking.</p></div></div>
+    <div class="circlegrid">
+      <article class="ccard"><h3>Peer circles</h3><p>Regular small-group conversations with people your age, on campus and online, to check in, share and support each other.</p></article>
+      <article class="ccard"><h3>Grief circles</h3><p>A gentle space for anyone dealing with loss, to talk about the people they miss with others who understand.</p></article>
+      <article class="ccard"><h3>Meetups</h3><p>Relaxed get-togethers where like-minded people meet in person, make friends and find comfort in community.</p></article>
+      <article class="ccard"><h3>Local activities</h3><p>Small, practical activities organised with our circles that give back to the people around us.</p></article>
+    </div>
+    <div class="steps">
+      <div><b>1</b><span>Join Sanctuary Circle, our WhatsApp community</span></div>
+      <div><b>2</b><span>Pick a circle, meetup or activity that suits you</span></div>
+      <div><b>3</b><span>Show up as you are. That’s all it takes</span></div>
+    </div>
+    <div class="ctas"><a class="btn" href="https://chat.whatsapp.com/JfQlYsGDxFM1I9syLnRsVP" target="_blank" rel="noopener">Join Sanctuary Circle</a><a class="btn ghost" href="https://forms.gle/viMwzZWjSicmLdxu7" target="_blank" rel="noopener">Help run a circle</a></div>
+  </div>
+</section>
+
+<section id="impact" data-label="Impact">
+  <div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Impact</p><h2>Our impact so far</h2><p class="muted">Started in 2024 at IIT Kharagpur by three students who saw friends struggling quietly.</p></div></div>
+    <div class="stats">
+      <div class="stat"><b>50+</b><span>students supported</span></div>
+      <div class="stat"><b>15+</b><span>circles and meetups organised</span></div>
+      <div class="stat"><b>13</b><span>psychologists in our network</span></div>
+      <div class="stat"><b>20</b><span>volunteers</span></div>
+      <div class="stat"><b>5</b><span>campuses</span></div>
+    </div>
+    <ul class="logos" aria-label="Campuses we work with">
+      <li><img src="assets/img/opt/iit-kgp.png" alt="" loading="lazy">IIT Kharagpur</li>
+      <li><img src="assets/img/opt/iit-bhu.png" alt="" loading="lazy">IIT (BHU) Varanasi</li>
+      <li><img src="assets/img/opt/iit-ism-dhanbad.png" alt="" loading="lazy">IIT (ISM) Dhanbad</li>
+      <li><img src="assets/img/opt/iiit-jabalpur.png" alt="" loading="lazy">IIIT Jabalpur</li>
+      <li><img src="assets/img/opt/amrita-vishwa-vidyapeetham.png" alt="" loading="lazy">Amrita Vishwa Vidyapeetham</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<section class="alt" id="stories-voices" data-label="Stories and voices">
+  <div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Stories and voices</p><h2>What changes when people are heard</h2><p class="muted">Words from our members and partners, and honest writing on what students rarely say out loud.</p></div></div>
+    <h3 style="margin-bottom:14px;text-align:center">In their words</h3>
+    <div class="carousel" id="voices" aria-roledescription="carousel" aria-label="What people say">
+      <div class="slides" id="slides" aria-live="polite">
+        <figure class="slide"><p class="stitle">Finding a sense of belonging</p><blockquote>I remember calling my mom almost every night during my first semester. Everyone around me seemed to be settling in except me. At my first Akoume circle, I realised so many people felt exactly the same way.</blockquote><figcaption>Student</figcaption></figure>
+        <figure class="slide"><p class="stitle">Learning to live with loss</p><blockquote>After losing my grandmother, I would randomly think of her in the middle of the day. I never knew who to talk to about it. At the grief circle, I could share my favourite memories of her without feeling awkward.</blockquote><figcaption>Student</figcaption></figure>
+        <figure class="slide"><p class="stitle">Taking the first step towards therapy</p><blockquote>I had been thinking about seeing a psychologist for months but kept putting it off. I didn’t even know where to start. Akoume helped me find someone I could talk to, and booking that first session felt like a small win.</blockquote><figcaption>Student</figcaption></figure>
+        <figure class="slide partner"><p class="stitle">A psychologist’s perspective</p><blockquote>What I like about Akoume is that it makes conversations about mental health feel normal. Young people don’t always know when or how to ask for help. Having a community where they feel comfortable talking can make that first step easier.</blockquote><figcaption>Psychologist, Akoume network</figcaption></figure>
+        <figure class="slide"><p class="stitle">Finding purpose in showing up</p><blockquote>During one of our circles, someone who had barely spoken throughout the session came up to me afterwards and said they were glad they came. It was such a small moment, but it reminded me why I keep showing up.</blockquote><figcaption>Volunteer</figcaption></figure>
+        <figure class="slide"><p class="stitle">Finding connection beyond college</p><blockquote>Once I started working, meeting friends became a weekend plan that rarely happened. Some days felt quite lonely. Being part of an Akoume circle gave me a space where I could just be myself without having to pretend everything was fine.</blockquote><figcaption>Young working professional</figcaption></figure>
+      </div>
+      <div class="cctrl"><button class="cbtn" id="cPrev" type="button" aria-label="Previous">‹</button><div class="dots" id="dots" role="group" aria-label="Choose a voice"></div><button class="cbtn" id="cNext" type="button" aria-label="Next">›</button></div>
+    </div>
+    <p class="note" style="margin-bottom:34px;text-align:center">Member quotes are shared with permission and kept anonymous.</p>
+    <h3 style="margin-bottom:14px">Read our stories</h3>
+    <div class="stories" id="stories"></div>
+  </div>
+</section>
+
+
+<section id="join" data-label="Get involved">
+  <div class="wrap join">
+    <div>
+      <h2>Get involved</h2>
+      <p class="muted" style="margin-top:10px">Akoume runs on people who care.</p>
+      <ul class="ways">
+        <li><b>Volunteer</b>Help run meetups, write stories or reach new campuses. <a href="https://forms.gle/viMwzZWjSicmLdxu7" target="_blank" rel="noopener">Fill the volunteer form</a></li>
+        <li><b>Join our peer circle</b>A friendly WhatsApp community with regular meetups. <a href="https://chat.whatsapp.com/JfQlYsGDxFM1I9syLnRsVP" target="_blank" rel="noopener">Join on WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Write to us</h3>
+      <p class="muted small" style="margin-top:6px">Email <a href="mailto:care.akoume@gmail.com">care.akoume@gmail.com</a> or call <a href="tel:+919647453255">+91 96474 53255</a>.</p>
+      <form class="stack" id="contactForm">
+        <div class="row"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+        <label>Subject<input name="subject" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button><div class="ok" id="contactOk" hidden></div>
+      </form>
+      <p class="small" style="margin-top:16px"><a href="https://www.linkedin.com/company/akoume-me" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&nbsp; <a href="https://www.instagram.com/akoume.me/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+</section>
+<section class="founders" id="founders" data-label="Get involved" data-nav="join" aria-label="Advisor and founders">
+  <div class="wrap">
+    <h3>Advisor</h3>
+    <div class="team">
+      <div class="person"><div class="avatar"><img src="assets/img/opt/aruna.jpg" alt="Aruna Upadhyaya" data-initials="AU"></div><div><h3>Aruna Upadhyaya</h3><p>Advisor · <a href="tel:+919910444111">+91 99104 44111</a> · <a href="mailto:arunacans@gmail.com">arunacans@gmail.com</a></p></div></div>
+    </div>
+    <h3 style="margin-top:28px">Founders</h3>
+    <div class="team">
+      <div class="person"><div class="avatar"><img src="assets/img/opt/bharat.jpg" alt="Bharat Uday" data-initials="BU"></div><div><h3>Bharat Uday</h3><p>Co-founder · <a href="https://www.linkedin.com/in/bharat-uday-a05018196/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+      <div class="person"><div class="avatar"><img src="assets/img/opt/siddharth.jpg" alt="Siddharth Dikshit" data-initials="SD"></div><div><h3>Siddharth Dikshit</h3><p>Co-founder · <a href="https://www.linkedin.com/in/siddharth-dikshit-351585227/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+      <div class="person"><div class="avatar"><img src="assets/img/opt/tasmay2.jpg" alt="Tasmay Tibrewal" data-initials="TT"></div><div><h3>Tasmay Tibrewal</h3><p>Co-founder · <a href="https://www.linkedin.com/in/tasmay-tibrewal/" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Akoume, founded at IIT Kharagpur.</span><span>A peer support community, not an emergency or medical service. In danger? Call 112.</span></div></footer>
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+<dialog class="reader" id="reader" aria-labelledby="rTitle">
+  <div class="rbar"><span class="rkicker">Akoume stories</span><button class="rclose" id="rClose" type="button" aria-label="Close story">Close ✕</button></div>
+  <article class="rbody" id="rBody">
+    <h2 id="rTitle"></h2>
+    <p class="rmeta" id="rMeta"></p>
+    <img class="rhero" id="rHero" alt="">
+    <div class="prose" id="rText"></div>
+    <div class="rnext"><span class="muted">Read next</span><button class="btn ghost" id="rNext" type="button"></button></div>
+  </article>
+</dialog>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PROS = [
+    ['Lakshmi Jain','Aspiring clinical psychologist',1,'+91 95605 26546','',0,'All days','lakshmi-jain.jpg','https://www.linkedin.com/in/lakshmi-jain-620993187/',''],
+    ['Dr. Suja M K','Mental health consultant',26,'','ruhicounselling@gmail.com',1000,'Saturday, Sunday','dr-suja-mk.jpg','https://www.linkedin.com/in/dr-suja-m-k-ph-d-b2298a7b/',''],
+    ['Masiha Shabeer','Psychologist',5,'+91 73959 78708','',1500,'Weekdays','masiha-shabeer.jpg','https://www.linkedin.com/in/masiha-shabeer-905406131/',''],
+    ['Dr. R L Ravishankar','Psychologist',32,'+91 98410 43308','',500,'Weekdays','dr-rl-ravishankar.jpg','https://www.linkedin.com/in/dr-ravi-shankar-5bb1b696/',''],
+    ['Purva Dixit','Clinical psychologist',22,'+91 90110 33772','',750,'Weekdays, Saturday','purva-dixit.jpg','https://www.linkedin.com/in/purva-dixit-55a46b48/',''],
+    ['Pragya Gopinath','Counselling psychologist',3,'+91 76785 72708','',1500,'All days','pragya-gopinath.jpg','https://www.linkedin.com/in/pragya-gopinath/','Sliding scale'],
+    ['Ankit Satija','Counselling psychologist',1,'+91 95995 85311','',650,'Weekdays','ankit-satija2.jpg','https://www.linkedin.com/in/ankit-satija/',''],
+    ['Vidhi Sharma','Consultant psychologist',1,'','',1200,'All days','vidhi-sharma.jpg','https://www.linkedin.com/in/vidhi-sharma-0909211a7/','Negotiable'],
+    ['Zeba Hussain','Clinical psychologist',1,'+91 70118 93993','',600,'Weekends','zeba-hussain.jpg','https://www.linkedin.com/in/zeba-hussain-480890205/',''],
+    ['Ena Gupta','Clinical psychologist',8,'+91 98114 29266','',600,'All days','ena-gupta.jpg','https://www.linkedin.com/in/ena-gupta-5150a3128/',''],
+    ['Mridhula Maha','Counselling psychologist',5,'+91 99414 49029','',600,'Weekdays, Saturday','mridhula-maha.jpg','https://www.linkedin.com/in/mridhula-maha-34a058b0/',''],
+    ['Yukti Rastogi','Psychologist',2,'+91 85100 82979','',800,'All days','yukti-rastogi.jpg','https://www.linkedin.com/in/yukti-rustagi/',''],
+    ['Harshita Jain','Clinical psychologist',1,'+91 97069 41993','',1400,'All days','harshita-jain.jpg','https://www.linkedin.com/in/harshita-jain-cp/','Sliding scale'],
+  ].map(([name, role, exp, phone, email, fee, avail, img, li, flex]) => ({ name, role, exp, phone, email, fee, avail, img, li, flex }));
+
+  const LINES = [
+    ['Tele-MANAS (Government of India)','24/7, in 20+ languages',['14416','1800-891-4416'],'Free, confidential national mental health helpline. KIRAN calls now route here.',true],
+    ['Vandrevala Foundation','24/7',['+91 9999 666 555','1860-266-2345'],'Mental health support and crisis intervention for all age groups. Also help@vandrevalafoundation.com',true],
+    ['Snehi','24/7',['+91 22 2772 6771'],'Emotional support and counselling for people in distress.',true],
+    ['Fortis Stress Helpline','24/7',['+91 83768 04102'],'Support for stress, anxiety and other mental health concerns.',true],
+    ['CHILDLINE India','24/7',['1098'],'National helpline for children in distress.',true],
+    ['National Commission for Women','24/7',['1091'],'Support for women facing distress or domestic violence.',true],
+    ['iCall (TISS)','Mon–Sat, 8 AM–10 PM',['+91 91529 87821'],'Phone and email counselling in several languages. icall@tiss.edu',false],
+    ['Samaritans Mumbai','Daily, 3 PM–9 PM',['+91 84229 84528','+91 84229 84529'],'Emotional support for people feeling distressed or suicidal. talk2samaritans@gmail.com',false],
+    ['Sumaitri','2 PM–10 PM, closed Mondays',['+91 11 2338 9090','+91 11 2338 9091'],'Support for people feeling suicidal or in emotional distress.',false],
+    ['Parivarthan','Mon–Sat, 1 PM–10 PM',['+91 76766 02602'],'Telephone counselling for emotional and mental health concerns.',false],
+    ['Lifeline Foundation','10 AM–10 PM',['+91 91529 87821'],'Support for depression, anxiety and related concerns.',false],
+    ['Sangath','Mon–Sat, 10 AM–6 PM',['+91 78288 81166'],'Counselling including support for LGBTQ+ individuals. contactus@sangath.in',false],
+    ['Snehi Youth Helpline','Timings not listed',['011-6645 2222','011-6645 5555'],'Counselling and emotional support for young people.',false],
+  ].map(([name, hrs, nums, desc, always]) => ({ name, hrs, nums, desc, always }));
+
+  const STORIES = [
+    ['High-functioning burnout','high_functioning_burnout'],['Growing up under watch','growing_up_under_watch'],['The silent epidemic','the_silent_epidemic'],
+    ['Breaking the silence','breaking_the_silence'],['Hidden struggle','hidden_struggle'],['Why do we lose credibility','why_do_we_lose_credibility'],
+    ['The pressure cooker','the_pressure_cooker'],['Live in the now','live_in_the_now'],['Shadows of the mind','shadows_of_the_mind'],['Toxic masculinity','toxic_masculinity'], ['The art of doing nothing', 'the_art_of_doing_nothing'],
+  ];
+
+  const STORY = {"the_art_of_doing_nothing": {"title": "The Art of Doing Nothing", "author": "Aruna Upadhyaya", "date": "24th Dec 2026", "hero": "blog11.jpg", "alt": "Illustration of a person sitting under a tree with a cup of chai, watching clouds at sunset, phone face down on the grass", "html": "<p>It’s 11:47 on a Sunday night. You have spent the last hour scrolling through Instagram, watching people your age travel, get their dream jobs, fall in love, and seemingly figure out their lives. You put your phone away, only to pick it up thirty seconds later. There is nothing particularly interesting on it, but somehow, sitting alone with your thoughts feels more uncomfortable.<\/p><p>Sounds familiar?<\/p><p>We live in a generation that is constantly occupied yet strangely restless. We listen to podcasts while walking, watch Netflix while eating, and reply to texts while spending time with friends. Even after a long, exhausting week, doing nothing makes us feel like we are falling behind.<\/p><blockquote>The French philosopher Blaise Pascal once wrote, “All of humanity’s problems stem from man’s inability to sit quietly in a room alone.”<\/blockquote><p>Perhaps he was onto something.<\/p><p>Think about those childhood summer afternoons when you would lie on the terrace, watch clouds take strange shapes, and lose track of time. There was no need to document the moment, make it productive, or share it with someone. You were simply happy being there.<\/p><p>When did existing become so complicated?<\/p><p>The other day, imagine missing your usual bus and having fifteen minutes to spare. Instead of instinctively reaching for your phone, you look around. You notice an elderly couple walking together, a little kid laughing uncontrollably, and the warmth of the morning sun. Nothing extraordinary happens, yet something feels different. For once, you are actually there.<\/p><blockquote>As Thich Nhat Hanh beautifully said, “Life is available only in the present moment.”<\/blockquote><p>Of course, being present is not always comfortable. Sometimes, sitting alone means confronting the disappointment of a rejected application, the pain of a fading friendship, or the uncertainty of not knowing what you want to do with your life.<\/p><p>And that is okay.<\/p><blockquote>Robert Frost once summed up everything he had learned about life in three words: “It goes on.”<\/blockquote><p>Perhaps life was never meant to be an uninterrupted pursuit of happiness. The heartbreaks, embarrassing moments, unexpected friendships, failures, and small victories are all part of the experience. We cannot selectively live only the beautiful bits.<\/p><p>So, start small. Have your morning chai without checking notifications. Take a walk without earphones. Watch a sunset without photographing it. Spend ten minutes alone with your thoughts without trying to fix everything.<\/p><p>You do not have to turn every hobby into a side hustle, every weekend into an adventure, or every quiet moment into an opportunity for self-improvement.<\/p><p>Sometimes, a day spent watching the rain, laughing with a friend, or simply sitting beneath a tree is a day well lived.<\/p><p>Because somewhere between figuring out who we want to become and regretting who we once were, we often forget to enjoy who we are.<\/p><p>And perhaps that is the real art of doing nothing.<\/p>"}, "breaking_the_silence": {"title": "Breaking the Silence: The Imperative of Addressing Mental Health and Combating Stigma", "author": "Bharat Uday", "date": "29th May 2024", "hero": "blog2.jpg", "alt": "A relaxed and natural scene on a college campus", "html": "<p>In our fast-paced and demanding world, mental health often takes a backseat to physical health and daily responsibilities. However, mental health is integral to our overall well-being and deserves our utmost attention. Unfortunately, the stigma surrounding mental health issues prevents many from seeking the necessary help. In this blog, we will delve into why addressing mental health is crucial and why breaking the stigma is essential for creating a healthier society.<\/p><p><strong>The Importance of Addressing Mental Health<\/strong>\n      Mental health significantly impacts every aspect of our lives, including our physical health, productivity, and interpersonal relationships. When our mental health is compromised, it can lead to severe disruptions in these areas. The World Health Organization (WHO) estimates that one in four people will experience mental health issues at some point in their lives, underscoring the widespread nature of these concerns and the importance of addressing them head-on.<\/p><p>Consider Sarah, a young professional who excels in her job yet struggles with anxiety. Her untreated anxiety not only affects her work performance but also her interactions with family and friends. By seeking professional help, Sarah can manage her anxiety, enhancing her quality of life and her contributions at work and home. This example illustrates the profound impact that addressing mental health can have on an individual's overall well-being.<\/p><p><strong>The Consequences of Ignoring Mental Health<\/strong>\n      Neglecting mental health issues can lead to severe consequences, including chronic illnesses, decreased productivity, and a diminished quality of life. According to the National Institute of Mental Health, untreated mental health conditions can result in significant economic impacts, such as increased healthcare costs and loss of productivity. For instance, John, a middle-aged man with untreated depression, found himself unable to maintain his job, resulting in financial instability and further deterioration of his mental health.<\/p><p>Moreover, untreated mental health issues can lead to severe physical health problems. Chronic stress, anxiety, and depression are linked to conditions such as heart disease, diabetes, and weakened immune function. This connection between mental and physical health highlights the importance of a holistic approach to healthcare, where mental health is given equal importance.<\/p><p><strong>The Stigma and Its Effects<\/strong>\n      Stigma surrounding mental health issues stems from societal misconceptions and ignorance. This stigma can prevent individuals from seeking help due to fear of judgment or discrimination. Common stigmatizing attitudes include beliefs that mental health issues signify weakness or that individuals can simply \"snap out of it.\" Such attitudes contribute to a culture of silence and shame, where people are reluctant to discuss their struggles openly.<\/p><p>The effects of stigma are far-reaching. Individuals may avoid seeking treatment, leading to worsening symptoms and reduced quality of life. Additionally, stigma can exacerbate feelings of isolation and helplessness, making it even more challenging for individuals to reach out for support. Breaking this cycle of stigma is crucial for encouraging more people to seek help and fostering a supportive environment.<\/p><p><strong>Breaking the Stigma<\/strong>\n      Breaking the stigma surrounding mental health begins with fostering open and honest conversations. Education and awareness campaigns play a pivotal role in changing perceptions and dispelling myths about mental health. For example, initiatives like Mental Health Awareness Month have been instrumental in normalizing discussions about mental health and encouraging individuals to seek help without fear of judgment.<\/p><p>Sharing personal stories of individuals who have successfully managed their mental health can also help dismantle stigma. Take Emily, who shared her journey with bipolar disorder online, inspiring others to seek help and fostering a supportive community. Her story highlights the power of vulnerability and the impact that one person's openness can have on others.<\/p><p>Furthermore, workplaces, educational institutions, and communities must prioritize mental health. Implementing mental health programs, offering support resources, and training individuals to recognize signs of mental health issues are essential steps in creating a supportive environment. By integrating mental health into these settings, we can ensure that individuals feel safe and supported in seeking help.<\/p><p>Addressing mental health issues and breaking the associated stigma is a collective effort. By promoting open conversations, educating ourselves and others, and supporting those struggling with mental health issues, we can create a healthier, more empathetic society. Seeking help is a sign of strength, not weakness. Let us work together to prioritize mental health and break the silence.<\/p><p>If you or someone you know is struggling with mental health, do not hesitate to seek help. Numerous resources and professionals are ready to support you on your journey to better mental health. Remember, your mental health is just as important as your physical health, and taking care of it is a vital step towards a fulfilling and balanced life.<\/p>"}, "growing_up_under_watch": {"title": "Growing Up Under Watch", "author": "Varalika Singh", "date": "1st Feb 2026", "hero": "blog9.jpg", "alt": "A relaxed and natural scene on a college campus", "html": "<p>I started Adolescence on Netflix thinking it would be another show about teenagers figuring life out. I finished it feeling like I had watched something much closer to real life than I expected. Not just their lives, but ours too.<\/p><p>What stayed with me most was how watched everyone felt. Parents watching. Teachers watching. Friends watching. Phones watching. Even when the characters were alone, they were still thinking about how they looked, how they sounded, and how they would be judged. It felt familiar. Growing up today does not really come with privacy. Everything feels visible, and that can be exhausting.<\/p><p>The show made me think about how often teenagers are misunderstood. When someone pulls away, people call it attitude. When someone is angry, it is seen as bad behaviour. Adolescence shows that a lot of this is confusion and overload. The characters are not trying to be difficult. They are trying to survive feelings they do not fully understand yet.<\/p><p>One thing that hit hard was how early the pressure starts. There is this constant expectation to know who you are and where you are going. At the same time, there is very little space to be unsure or to change your mind. Watching the show, it became clear how unfair that is. Adolescence is supposed to be about figuring things out, not having it all together.<\/p><p>The role of social media in the show felt painfully real. The quiet comparison. The pressure to look okay even when you are not. The fear of being left out or misunderstood. The need to perform a version of yourself that feels acceptable. The show does not make this dramatic. It shows it the way it feels. Always in the background, always affecting how you see yourself.<\/p><p>What I appreciated most is that Adolescence does not point fingers. It does not say parents are bad or schools are the enemy. Instead, it shows what happens when young people are expected to grow up fast without being emotionally supported. It shows how lonely that can feel, even when you are surrounded by people.<\/p><p>The effects of stigma are far-reaching. Individuals may avoid seeking treatment, leading to worsening symptoms and reduced quality of life. Additionally, stigma can exacerbate feelings of isolation and helplessness, making it even more challenging for individuals to reach out for support. Breaking this cycle of stigma is crucial for encouraging more people to seek help and fostering a supportive environment.<\/p><p>After watching the show, I kept thinking about how often young people are told to be strong instead of being heard. How quickly adults try to fix things instead of listening. How rarely someone asks, “Are you okay?” and waits for an honest answer.<\/p><p>Adolescence is uncomfortable to watch at times, but it feels necessary. It reminds us that mental health struggles do not suddenly start later in life. They begin early, often quietly. And they grow when they are ignored.<\/p><p>If there is one thing the show made me realise, it is this. Young people do not need more pressure. They need more understanding. And sometimes, they just need someone to listen without trying to change them.<\/p>"}, "hidden_struggle": {"title": "The Hidden Struggle: Why Mental Health for College Students should be a Top Priority", "author": "Bharat Uday", "date": "28th May 2024", "hero": "blog3.jpg", "alt": "Relaxed campus scene with a garden and waterfall", "html": "<p>As students transition from high school to college, they face a myriad of new challenges that can significantly impact their mental health. Despite the growing awareness of mental health issues, the unique struggles of college students often go unnoticed. Itâ€™s crucial that mental health for college students be prioritized to ensure their well-being and success.<\/p><p><strong>The Unique Challenges College Students Face<\/strong>\n      College life introduces students to new academic pressures, social dynamics, and financial burdens. The rigorous demands of coursework, the pressure to succeed, and the competition for grades can lead to overwhelming stress and anxiety. Additionally, students often have to navigate living away from home for the first time, building new social networks, and managing their finances independently. These factors contribute to a high-stress environment that can exacerbate existing mental health issues or lead to new ones.<\/p><p><strong>The Consequences of Ignoring Mental Health<\/strong>\n      Neglecting mental health can have severe consequences for college students. According to the American College Health Association, more than 60% of college students reported experiencing overwhelming anxiety, and 40% reported feeling so depressed it was difficult to function. Ignoring these issues can lead to decreased academic performance, higher dropout rates, and long-term mental health problems. Studies have shown that students with untreated mental health issues are more likely to leave college before completing their degree, which can have lasting impacts on their future career prospects and personal lives.<\/p><p><strong>The Importance of Early Intervention<\/strong>\n      Addressing mental health issues early can significantly improve a studentâ€™s college experience and overall well-being. Early intervention helps students develop better coping mechanisms, manage stress effectively, and maintain their academic performance. Colleges that prioritize mental health create a supportive environment that fosters personal growth and academic success. Early intervention can also prevent more severe mental health issues from developing, leading to healthier, more resilient individuals.<\/p><p><strong>Creating a Supportive Environment<\/strong>\n      Colleges must take active steps to create a supportive environment for mental health. This includes providing accessible counseling services, implementing mental health awareness programs, and establishing peer support groups. Successful examples include institutions like the University of Michigan, which offers a comprehensive mental health program that includes workshops, individual counseling, and peer-led support initiatives. Such programs not only provide immediate support but also promote a culture of openness and understanding around mental health.<\/p><p><strong>The Role of Students and Faculty<\/strong>\n      Both students and faculty have crucial roles to play in promoting mental health. Students should be encouraged to take care of their mental well-being by seeking help when needed and supporting their peers. Faculty and staff should be trained to recognize signs of mental health issues and refer students to appropriate resources. A collaborative effort can ensure that students do not feel isolated and have the support they need to thrive.<\/p><p>Prioritizing mental health for college students is essential for their academic and personal success. By addressing the unique challenges they face and providing early intervention and support, colleges can create an environment where students can flourish. Itâ€™s time for educational institutions to recognize the importance of mental health and make it a top priority, ensuring that students have the resources and support they need to navigate this critical period in their lives.<\/p><p>If you or someone you know is struggling with mental health, donâ€™t hesitate to seek help. Many colleges offer resources and counseling services. Letâ€™s work together to create a supportive environment where mental health is prioritized and students can achieve their full potential. Share this blog to spread awareness and advocate for better mental health resources in our colleges.<\/p>"}, "high_functioning_burnout": {"title": "High-Functioning Burnout: When You’re Doing Well but Still Not Okay", "author": "Bharat Uday", "date": "1st Feb 2026", "hero": "blog10.jpg", "alt": "A relaxed and natural scene on a college campus", "html": "<p>From the outside, things look fine. I show up to work. I meet deadlines. I reply to messages on time. I get things done. If someone asked how I’m doing, I would probably say, “Busy, but good.”<\/p><p>The truth is, I am exhausted.<\/p><p>This kind of burnout is hard to explain because it does not look like what we imagine burnout to be. I am not lying in bed unable to move. I am not missing work. I am not falling apart in obvious ways. Instead, I am functioning. And that is exactly the problem.<\/p><p>Somewhere after the pandemic, the meaning of being “okay” changed. Productivity became proof of wellness. If you are still delivering, people assume you are fine. If you are tired, the answer is usually to manage time better or push a little harder. Rest became something you earn after everything else is done. And everything else is never really done.<\/p><p>Being reachable all the time takes a quiet toll. Messages come in early, late, and on weekends. Notifications blur the line between work and personal life. Even when I am not working, part of my mind is still switched on. I am thinking about replies I need to send or tasks waiting for me. It feels like my brain never fully shuts down.<\/p><p>What surprised me most is how guilty rest now feels. Taking a break makes me uncomfortable. Doing nothing feels unproductive. Even when I have time off, I feel the urge to justify it or fill it with something useful. Rest has started to feel like a weakness instead of a need.<\/p><p>High-functioning burnout does not announce itself loudly. It shows up as constant tiredness that sleep does not fix. It shows up as irritability, numbness, and the feeling of being disconnected from work you once cared about. You keep going because you can. Not because you should.<\/p><p>For a long time, I thought the solution was time off. A few days away. A vacation. But what I have learned is that burnout does not disappear just because you step away briefly. Real recovery looks different. It looks like setting boundaries and keeping them. It looks like allowing yourself to be less available. It looks like redefining success, so it does not come at the cost of your health.<\/p><p>Most importantly, it looks like admitting that doing well on paper does not always mean doing well inside.<\/p><p>There is a strange loneliness to high-functioning burnout. Because you are still performing, people do not always notice that you are struggling. And because others are also tired, exhaustion starts to feel normal. But it should not be.<\/p><p>I am learning that taking care of my mental health is not about slowing down forever. It is about creating a way of working that does not leave me empty. It is about remembering that I am more than my output.<\/p><p>If you are reading this and it sounds familiar, you are not alone. You do not need to crash to deserve rest. You do not need to prove your exhaustion. And you do not need to wait until things fall apart to take yourself seriously.<\/p><p>Sometimes, the bravest thing you can do is admit that you are tired, even when you are still getting everything done.<\/p>"}, "live_in_the_now": {"title": "Live in the Now: the Power of Present-Moment Living", "author": "Harshita Hariharan", "date": "6th July 2024", "hero": "blog6.jpg", "alt": "Serene scene reflecting present-moment living", "html": "<p>The Dalai Lama, the Tibetan spiritual leader, once said, \"If you can do something about the problem, then do it. If you can't, then why worry?\" This is a profound truth, but we all know that it's easier said than done. Our restless minds have a tendency to wander, diving into the uncertain territories of the future or revisiting the well-trodden paths of the past. While our past teaches us valuable lessons vital for facing the future, an excessive focus on these time frames can build unnecessary anxiety and stress, creating a chronic state of worry.<\/p><p>While some streets are filled with dhol nagade to celebrate the outstanding performance of some. Scratch that. Few. Most of the streets are filled with angry parents and children. While most of the articles and news channel are talking about the number of students that have qualified from each students few talk about the suicides. While some homes are handing out sweets and receiving flowers for their child's achievement, there are houses who are arranging flowers for their child's demise.<\/p><p>Think about it: the past is a laid-out sheet of experienced time, and the future is a distorted bundle of perceived time. Recognizing that time is a construct of the mind helps us make sense of our experiences and gives sequential purpose to our lives. Without it, we couldn't fathom our circumstances into a coherent entity. Whether it's going about your morning routine or preparing for a job interview, everything is influenced by the long and short-term effects of time on your life. However, there are a few activities that help detach you from this human construct and bring you back to the present.<\/p><ol>\n<li>Mindful breathing is a powerful way to anchor yourself in the present. In yogic tradition, this is called 'Pranayama', and one popular technique follows the 4-7-8 rule. Inhale for 4 seconds, hold for 7 seconds, and exhale for 8 seconds. Repeat this 7-10 times. This simple practice can calm your mind and reduce anxiety, grounding you firmly in the now.<\/li>\n<li>When I was young, my father used to engage us in a game where we had to sit quietly and write down the sounds we heard around us. It could be the honking of cars, the rustle of leaves, or even our own breathing. As an architecture student, I've recently developed an interest in observing different materials, textures, and details in my surroundings. This practice is wonderful for grounding your attention in the present environment.<\/li>\n<li>Every day, dedicate some time to reflect on the things you're grateful for. This practice shifts your focus from what is lacking or worrisome to what is positive and fulfilling in your life right now.<\/li>\n<\/ol><p><strong>Real-Life Examples<\/strong>\n      Consider the story of J.K. Rowling, who, before finding success with the Harry Potter series, faced numerous rejections and lived in relative poverty. Instead of worrying excessively about her uncertain future, she focused on her present task-writing. Her dedication to her craft, despite her circumstances, eventually led to monumental success.<\/p><p><strong>Relevance to College Students<\/strong>\n      College life, with its pressures and expectations, often amplifies feelings of anxiety about the future or regret over past decisions. Students, remember that you are unique and valuable just as you are. Comparing yourself to others or worrying excessively about grades and careers can detract from the rich experiences and learning opportunities available to you right now.<\/p><p>Living in the present doesn't mean ignoring your past or neglecting your future. It means finding a balance where you acknowledge and learn from your past, plan and aspire for your future, but predominantly live and engage with the present. Embrace the present moment and discover the profound impact it can have on your mental well-being. With support, self-awareness, and mindful practices, we can overcome challenges and lead fulfilling lives.<\/p><p>Take a deep breath, look around, and appreciate where you are right now. Let's cherish each moment and support each other on this journey. You are not alone, and together, we can face whatever comes our way.<\/p>"}, "shadows_of_the_mind": {"title": "Shadows of the Mind: Unveiling the Tale of Hidden Companions", "author": "Adrika Agarwal", "date": "6th July 2024", "hero": "blog7.jpg", "alt": "A serene scene reflecting hidden companions of the mind", "html": "<p>It is said that in the quiet whispers of a newborn's first breath, a sacred bond is forged between heaven and earth. It's said that with every new life, a companion is sent,invisible to all but the one it shadows. These companions, taking various forms, weave their presence into the fabric of our lives, becoming friends, siblings, lovers, and confidants.<\/p><p>This tale begins with Udbhav, a young boy whose world was forever altered by a terrible car accident. Since then he had always found Bhavya guiding him through life. Initially, Bhaya seemed like a guardian angel, warning Udbhav of potential dangers. But as time passed, Udbhav found himself trapped by Bhaya's constant warnings, unable to move forward and embrace life's joys.<\/p><p>Then there's Mira, whose companion Ashanka, resembling translucent smoke, was her biggest supporter. With Ashanka's guidance, Mira excelled in her artistic talents, believing in her companion's wisdom. Yet, soon Ashanka began to criticize Mira's every stroke, her confidence decreased, leaving her questioning whether Ashanka was truly a friend or a foe.<\/p><p>Finally, there's Dev, who is a broker in the stock market. accompanied by Udvega, a relentless reminder of his achievements and obligations. Even in the quiet of night, Udvega's voice keeps reminding him of possible losses, a constant presence that left him feeling burdened and weary.<\/p><p>Familiar isn't it? Pray tell us, what is your story? We all have that companion, all of us feel the weight of its presence, however it depends on us on how much we let it grow.<\/p><p>As stated in Chapter 6, Verse 35, of bhagwat geeta Lord Krishna states:\n      \"asamsayam maha-baho mano durnigraham calam abhyasena tu kaunteya vairagyena ca grhyate\"\n      Translated, this means:\n      \"O mighty-armed Arjuna, it is undoubtedly very difficult to curb the restless mind, but it is possible by constant practice and detachment.\"<\/p><p>Most of you who are reading this might already know about the rank system. I started with the bottom half in my coaching center. I had excessive performance anxiety during the early stages of my preparation. Therefore I used to cheat a lot during the online tests, which is why I never had self confidence, even during my final paper. About 95% of the people have it. We consider it to be a do or die exam, when in reality it really is not. One exam does not define your entire future.<\/p><p>Our mind is full of thoughts, and thoughts are like trees. They grow according to how much we care for them, and here lies the catch: we need to pluck out the weeds before they prevent the trees of achievement from growing.<\/p><p>When we worry that not turning in a single homework assignment is going to destroy our career, or when we get so scared about our loved ones getting hurt whenever they go out, or when we avoid tasks when actually we just want to avoid the failure that might come with it. We may think that all of these are normal, and indeed they are, but to what extent?<\/p><p>Excessive worrying about daily tasks is what we call general anxiety disorder (GAD) in psychology.<\/p><p>Imagine waking up every day with a sense of worry that sticks with you no matter what you do. This is what life with Generalized Anxiety Disorder (GAD) feels like. It's like having a constant, buzzing alarm in your mind, warning you about work, health, and relationships, even when there's no real danger. This relentless anxiety can leave you feeling restless, tired, and unable to concentrate. Sleep becomes a nightly battle, and your muscles might always feel tense. Living with GAD can be exhausting, but there's always hope. With the right mix of therapy, medication, and lifestyle tweaks, you can turn down the volume on that internal alarm and start enjoying life again.<\/p><p>Remember, it's all in the mind.<\/p>"}, "the_pressure_cooker": {"title": "The Pressure Cooker: Surviving and Thriving", "author": "Adrika Agarwal", "date": "6th July 2024", "hero": "blog5.jpg", "alt": "A serene scene reflecting exam pressure and release", "html": "<p>It's that time of the year again, sounds of hundreds, even thousands of people fill the street. There are articles everyday in the newspaper. All the news channels are talking about it. Houses are filled with flowers. Every student in the country is on an emotional rollercoaster.<\/p><p><strong>Ofcourse, the results of JEE Advance and NEET are declared !!!<\/strong><\/p><p>While some streets are filled with dhol nagade to celebrate the outstanding performance of some. Scratch that. Few. Most of the streets are filled with angry parents and children. While most of the articles and news channel are talking about the number of students that have qualified from each students few talk about the suicides. While some homes are handing out sweets and receiving flowers for their child's achievement, there are houses who are arranging flowers for their child's demise.<\/p><p>Having undertaken the same journey, let me tell you my story, I think I was 8 when I heard the term IITian. Not because that was the first time I had met one, no kidding my dad is an IITian. But that's the time when you actually start to think and observe a little. Over the years I made up my mind that I will never give the joint entrance examination, even if it means losing my home. Just exaggerating, of course that wouldn't have happened (hopefully). Everyone in my family who had chosen PCM got into IIT. I remember I was vacaying in my grandma's home in sixth standard when my cousin brother scored a whopping rank of 48! And I remember my grandma telling me that I have to reach there. Now I for one never really had a lot of family pressure, just small nudges and encouragement to choose to prepare for IIT. But I just didn't want to. I did not want to do what everyone was doing, I did not want to do what everyone was doing and fail.<\/p><p>But it's India right? Do we ever have that courage to do something out of the books? And so here I was 8 years later taking admission in a coaching institute in kota. I was in 10th. My grandma obviously wanted me to start earlier, but I just didn't want to. But 10th was it, no more running away. Of Course everyone thought it was too late to start preparing since people start studying for these exams from 6th right? And by 10th they would've already completed the entire syllabus. Now 10th was still chill, I still did not study a lot, just the bare minimum enough to keep myself above average. So I did tell you my dad is a prodigy right? So there is an examination in 10th standard called NTSE. My dad was a scholar, and I believe when it came around, that's when I really started to study. Because I wanted to prove myself. Self-expectations : the worst kind of torture you can bring upon oneself. These are simple terms, if contained are a boon but if you let them out of your hand? Well, they can consume you.<\/p><p>Obviously being the dumb kid that I am, I couldn't qualify. See the sentence here? Self criticism, one of the many things I excel at.<\/p><p>Anyways fast forward to my jee experience. It's truly a rollercoaster, you know the ones that go upside down at least seven times and leave you feeling a bit pukish? JEE or NEET is exactly like that. Everyone is under a lot of pressure, parental pressure and societal pressure, in fact surveys suggest that about 88% of the students face parental and societal pressure. But being open about it will certainly help! Never try to bottle up your feelings, you can always find someone to share stuff with, for me it was my parents and even my teachers to some extent, you can find your person too.<\/p><p>Most of you who are reading this might already know about the rank system. I started with the bottom half in my coaching center. I had excessive performance anxiety during the early stages of my preparation. Therefore I used to cheat a lot during the online tests, which is why I never had self confidence, even during my final paper. About 95% of the people have it. We consider it to be a do or die exam, when in reality it really is not. One exam does not define your entire future.<\/p><p>Moving forth when I actually started to get decent scores, I thought that life would be a little stress free now, but who was I kidding? This is when the peer pressure comes in. My grandma used to say \"every man for himself\" which indeed is true. The environment we are surrounded by while preparing for competitive examinations can be extremely different from the ones we grew up in. The coaching institute often encourages it, referring to it as healthy competition, but is it really? Any competition which leaves a person questioning his own-self would not be considered healthy.<\/p><p>As I progressed in my preparation, the stress and anxiety only grew, impacting not only my physical health but also my surroundings. I began to get paranoid about everything, even a bee buzzing used to piss me off. I always used to think that a minute lost is a decrease in rank. I shifted 5 times just to try to minimize the surrounding noise. But did it work? No. I ultimately came back to my grandma's house, because at least there I had comfort.<\/p><p>Now just one week before mains, I felt a sharp pain in my ear, and my whole body started to tighten up. No kidding, I thought I was going to die. My parents rushed me to the hospital where I was constantly crying ( Don't judge me! Who wouldn't? Imagine studying for two whole ears just to end up dead) There we found out that nothing was really wrong, only a little bit of swollen ear. But the doctor did tell us, that I might have Myofascial Pain Syndrome, which I later googled, obviously. I always knew that mental health could affect your physical health, but this much amount of pain? For your information Myofascial Pain Syndrome is a condition that involves chronic pain in the muscles and surrounding tissues, which can be triggered or exacerbated by stress. It can cause pain in various parts of the body, including the head and neck, potentially leading to referred ear pain.<\/p><p>This was by far the most terrible experience I have had in the last 20 years of my life. So therefore, it is my advice to the students who are preparing for these examinations to think about it a little, to be vocal about these things, and to seek help if needed. Please don't let this burden overpower you, having these thoughts is completely normal, but how you deal with them is the important part.<\/p><p>For those who have just given it, trust me life is much more than an examination, no exam can tell you how capable you are, and I know you must;ve heard it a lot, I did too! I cried the whole day when the results came out. Later my parents took me to a seven star restaurant, I was still wearing my pjs, I mean can you imagine? But hey this is fun right? Down the line you'll probably sit and laugh about it. There would always be someone to look out for you, just never shy away from reaching out, okay?<\/p>"}, "the_silent_epidemic": {"title": "The Silent Epidemic: Combating Loneliness and Isolation in College Students", "author": "Bharat Uday", "date": "11th June 2024", "hero": "blog4.jpg", "alt": "A serene and calming scene reflecting the theme of combating loneliness and isolation in college students", "html": "<p><strong>Introduction: The Hidden Struggle of College Life<\/strong>\n      College is sometimes seen as the peak of youth, a period filled with new experiences, friendships, and self-discovery. Despite the facade of social media photographs and active campus activities, many students battle silently and persistently with loneliness and isolation. Despite being surrounded by peers, these emotions can be overpowering and have serious consequences for both mental and physical health. It's a reality that requires our attention and sympathy, because the move to college can be as difficult as it is thrilling.<\/p><p><strong>Understanding Loneliness: More Than Just Being Alone<\/strong>\n      Loneliness is more than just being alone; it is a complicated and intensely personal experience marked by feelings of isolation and misunderstanding. College students' moods might be exacerbated by academic achievement demands, social expectations, and the move to maturity. Consider a student arriving on college for the first time, leaving behind the comfort of familiar surroundings and friends. Despite the throngs, he may feel excluded or misunderstood, exacerbating his feelings of solitude.<\/p><p><strong>The Impact of Isolation on Mental Health<\/strong>\n      Isolation can cause severe mental health problems such as sadness, anxiety, and even suicide ideation. Recognizing the indications early on is critical. A student who was formerly involved in clubs may begin to retreat, avoiding social events and spending more time alone in their room. Red indicators include changes in sleep habits, a deterioration in academic performance, and an increasing sense of pessimism. For example, Sarah, a sophomore who used to be the life of the party, now skips courses and seldom leaves her dorm. Her acquaintances see the shift but don't know how to help, emphasizing the need for improved awareness and intervention measures.<\/p><p><strong>Why College Students Are Vulnerable<\/strong>\n      Several variables increase the risk of loneliness and isolation among college students. The abrupt transition from a regulated family setting to the independence of college life can be unsettling. There's the pressure to fit in, academic stress, and the often-unspoken influence of social media. Many people find that reading through endless feeds of seemingly ideal lifestyles exacerbates feelings of inadequacy and loneliness. John, a junior, spends hours on social media, feeling increasingly lonely as he compares his life to the well controlled pictures he sees there.<\/p><p><strong>Building a Supportive Community<\/strong>\n      Creating a supporting group on campus is critical for overcoming loneliness. This involves encouraging open discussions about mental health, offering accessible counseling services, and promoting peer support groups. Colleges should prioritize providing safe environments where students can express themselves without fear of being judged. Imagine a campus where mental health talks are as prevalent as study groups, where getting assistance is viewed as a virtue rather than a fault. Institutions may host mental health awareness weeks, promote student-led efforts, and ensure that resources are well publicized and accessible.<\/p><p><strong>Practical Steps for Students to Overcome Loneliness<\/strong>\n      Students can take proactive measures to fight loneliness. Participating in campus events, joining groups, and volunteering are all great ways to make relationships. Even little actions, such as beginning a discussion with a student or attending a social function, can have a major impact. For example, Emily, who struggled to make friends in her freshman year, discovered a feeling of belonging after joining a reading club. Volunteering not only benefits others, but it also fosters a feeling of purpose and community. It is about taking the initial, often difficult, step toward engagement and connection.<\/p><p><strong>The Role of Faculty and Staff<\/strong>\n      Faculty and staff play an important role in helping students. They may support kids who are suffering by being friendly and empathetic, and then directing them to relevant resources. Training personnel to detect indicators of loneliness and isolation can help to foster a more supportive atmosphere. Professors who check in on their students, as well as staff who plan inclusive events, help to promote a more connected campus. Dr. Thompson, a psychology professor, holds open office hours where students can discuss anything, not just academics. This small act of transparency may make a significant effect.<\/p><p><strong>The Power of Technology<\/strong>\n      While social media can increase feelings of loneliness, technology can also be an effective tool for connection. Online forums, virtual support groups, and mental health applications offer extra help to students who may find it difficult to reach out in person. For example, Alex, who suffers from social anxiety, finds comfort and connection in an online support group where he can share his experiences and get guidance without the burden of in-person engagement.<\/p><p><strong>Personal Stories: Breaking the Silence<\/strong>\n      Sharing personal tales may be quite impactful. Hearing from other students who have overcome loneliness brings hope and motivation. It also helps to reduce the stigma associated with mental health concerns, encouraging others to seek care. For example, Michael's experience about overcoming loneliness in his freshman year and finding support through college counseling services may encourage others to seek assistance. Personal narratives remind us that we are not alone in our challenges, and that there is a way to overcome them.<\/p><p><strong>Conclusion: A Call to Action<\/strong>\n      Combating loneliness and isolation necessitates a collaborative effort from students, teachers, and the larger campus community. By raising awareness, giving assistance, and establishing relationships, we can ensure that no kid tackles these problems alone. It is about fostering a caring and connected campus community in which everyone feels respected and understood. Together, we can change the tide on this silent pandemic, making college a truly supportive and enjoyable experience for everyone. Let us start today by reaching out, listening, and caring for one another.<\/p>"}, "toxic_masculinity": {"title": "Toxic Masculinity: Its Impact on Mental Health and How to Combat It", "author": "Bharat Uday", "date": "6th July 2024", "hero": "blog8.jpg", "alt": "A serene scene reflecting discussion of masculinity and mental health", "html": "<p><strong>Understanding Toxic Masculinity<\/strong>\n      Toxic masculinity refers to cultural norms and behaviors traditionally associated with men, which can be harmful to both men and society as a whole. This includes the pressure to appear tough, emotionally stoic, and self-reliant while avoiding anything perceived as weak or feminine. These expectations can significantly impact mental health, leading to a range of issues from suppressed emotions to increased aggression and even depression.<\/p><p><strong>Current Societal Situation<\/strong>\n      In today's society, the concept of masculinity is still heavily influenced by outdated stereotypes. Many men feel pressured to conform to these ideals, which can lead to negative mental health outcomes. According to a study published in the Journal of Counseling Psychology, men who adhere to traditional masculine norms are less likely to seek help for mental health issues, leading to prolonged suffering and a higher risk of severe mental health problems.<\/p><p><strong>Negative Impacts of Toxic Masculinity on Mental Health<\/strong><\/p><ol>\n<li><strong>Emotional Suppression:<\/strong> Men are often taught from a young age to suppress their emotions, leading to emotional bottling. This can result in increased stress, anxiety, and depression.<\/li>\n<li><strong>Aggression and Violence:<\/strong> Traditional masculine norms often equate masculinity with aggression and dominance, which can lead to violent behaviors and difficulty in maintaining healthy relationships.<\/li>\n<li><strong>Reluctance to Seek Help:<\/strong> The stigma around seeking help for mental health issues is particularly strong among men. This reluctance can delay diagnosis and treatment, worsening the condition.<\/li>\n<li><strong>Identity Crisis:<\/strong> The pressure to conform to unrealistic standards can lead to an identity crisis, where men struggle with their sense of self-worth and identity.<\/li>\n<\/ol><p><strong>Real-Life Examples<\/strong>\n      Consider the story of Brandon, a successful businessman who always adhered to traditional masculine norms. Despite his success, he struggled with depression but felt he couldn't show weakness by seeking help. This eventually led to a severe mental health crisis, highlighting the destructive nature of toxic masculinity.<\/p><p>Similarly, sports figures like NFL player Dak Prescott have opened up about their struggles with mental health, breaking the stereotype that men should always be strong and silent about their issues. Prescott's openness has helped raise awareness and reduce stigma, encouraging other men to seek help.<\/p><p><strong>Insights and Preventive Measures<\/strong><\/p><ol>\n<li><strong>Emotional Expression:<\/strong> Encourage men to express their emotions openly. Normalize talking about feelings and seeking help through public campaigns and educational programs.<\/li>\n<li><strong>Redefine Masculinity:<\/strong> Challenge traditional notions of masculinity by promoting diverse representations of what it means to be a man. Highlight stories of men who embody strength through vulnerability and empathy.<\/li>\n<li><strong>Mental Health Education:<\/strong> Incorporate mental health education into school curricula to teach boys from a young age that it's okay to seek help and express emotions.<\/li>\n<li><strong>Support Networks:<\/strong> Establish support networks and groups where men can share their experiences and struggles without judgment. Peer support can be a powerful tool in combating the isolation that often accompanies mental health issues.<\/li>\n<li><strong>Role Models and Allies:<\/strong> Encourage public figures and influencers to speak out about their mental health journeys. Having role models who advocate for mental health can make a significant difference.<\/li>\n<\/ol><p><strong>Conclusion<\/strong>\n      Overcoming toxic masculinity requires a collective effort to redefine what it means to be a man. By promoting emotional expression, challenging traditional norms, and providing support and education, we can create a society where men feel free to seek help and express their true selves. It's about building a more inclusive and supportive environment where mental health is prioritized, and everyone, regardless of gender, can thrive.<\/p><p>Together, we can dismantle the harmful effects of toxic masculinity and pave the way for healthier, happier lives for men everywhere. Let's start today by encouraging open conversations, supporting one another, and fostering a culture of empathy and understanding.<\/p>"}, "why_do_we_lose_credibility": {"title": "Why do we lose credibility with ourselves?", "author": "Siddharth Dikshit", "date": "29th May 2024", "hero": "blog1.jpg", "alt": "Relaxed campus scene with garden and waterfall", "html": "<p>Believing that we can do something is the most fundamental, and the only step there exists on the ladder of success.<\/p><p>As Confucius, the Chinese philosopher, says \"The man who says he can, and the man who says he can't are both correct.\" There is no middle ground to this, either you believe you can, or you don't. The people who hide behind the hollow armors of 'Some people are special', 'The odds were against me', 'LET'S BE REALISTIC' and the 'Ifs, Buts, Should've, Could've' fall into the latter category, as well. But why do these distinctions, and categories exist? Why do we not believe in ourselves? Why, especially when we all started from the same dot, with the same potential and with the same fears.<\/p><p>I believe the main reason to this is how we dream our goals, and how we associate ourselves to our goals. And yes, there is a correct way of dreaming free. We often tend to associate and connect ourselves with the end result of our journey, and we begin to fantasize our happiness at the end of the tunnel where we think the light is, forgetting the distance we have to go through the tunnel is way too big, to be upset in.<\/p><p>Already choosing to keep our happiness postponed for the end, We also tend to focus on just trying to build the attractive commodity, and we forget we also have to become the professional or have the persona of that professional whose second nature is to build that commodity. As James Clear writes in his book 'Atomic Habits', \"The goal is not to write a novel, but to become a writer.\" But we invest our energy on thinking we would be a writer when we finish the book, not knowing we are already a writer when we write 2-3 pages everyday.<\/p><p>This feeling of being not able to reach the end of the tunnel quick enough frustrates us and makes us even more unhappy, with the feeling of 'We don't deserve to be happy until we reach the end of tunnel' already building up. We also always have people around us having better lives and doing better in their professional career which sparks our jealousy. This kills our ego, our confidence and when we repeat this activity over a period of time, We lose credibility with our own selves.<\/p><p>The only solution to this problem is to be happy with every drop of work we put into this ocean of life, be it rewarding or not. Be happy through the tunnel, at the end of it, outside it, even if you don't see no light through and after it.<\/p>"}};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const initials = n => n.replace(/^Dr\.\s*/, '').split(/\s+/).map(w => w[0]).slice(0, 2).join('');
+  const tel = n => 'tel:' + n.replace(/[^\d+]/g, '');
+  const imgSrc = f => (window.AKO_IMG && window.AKO_IMG[f]) || 'assets/img/opt/' + f;
+  function photo(src, name) { const f = src.replace(/\.[a-z]+$/i, '') + '.jpg'; return `<div class="avatar"><img src="${imgSrc(f)}" alt="${esc(name)}" loading="lazy" data-initials="${esc(initials(name))}"></div>`; }
+  function wireImages(root) { root.querySelectorAll('img[data-initials]:not([data-wired])').forEach(img => { img.dataset.wired = '1';
+    const fail = () => { const a = img.parentElement; if (a) a.textContent = img.dataset.initials; };
+    if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail, { once: true }); }); }
+
+  // ---- directory ----
+  let proFilter = 'all', proPage = 0;
+  const perPage = () => (matchMedia('(max-width:640px)').matches ? 4 : 6);
+  function renderPros() {
+    const q = $('#proSearch').value.trim().toLowerCase();
+    const list = PROS.filter(p => {
+      if (proFilter === 'free' && p.fee !== 0) return false;
+      if (proFilter === 'flex' && !p.flex && p.fee !== 0) return false;
+      if (proFilter === 'u800' && p.fee > 800) return false;
+      if (proFilter === 'weekend' && !/all days|weekend|saturday|sunday/i.test(p.avail)) return false;
+      return !q || (p.name + ' ' + p.role).toLowerCase().includes(q); });
+    const per = perPage(), pages = Math.max(1, Math.ceil(list.length / per)); proPage = Math.min(proPage, pages - 1);
+    const shown = list.slice(proPage * per, proPage * per + per);
+    $('#proCount').textContent = list.length ? `Showing ${proPage * per + 1}–${proPage * per + shown.length} of ${list.length}` : '';
+    $('#pager').innerHTML = pages > 1 ? `<button type="button" data-pg="prev" ${proPage === 0 ? 'disabled' : ''} aria-label="Previous page">‹ Prev</button>` +
+      Array.from({ length: pages }, (_, k) => `<button type="button" data-pg="${k}" ${k === proPage ? 'aria-current="page"' : ''} aria-label="Page ${k + 1}">${k + 1}</button>`).join('') +
+      `<button type="button" data-pg="next" ${proPage === pages - 1 ? 'disabled' : ''} aria-label="Next page">Next ›</button>` : '';
+    $('#dir').innerHTML = shown.length ? shown.map(p => `<article class="pro">${photo(p.img, p.name)}
+      <div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)}</div></div>
+      <dl><dt>Fee</dt><dd>${p.fee === 0 ? 'Free' : '₹' + p.fee.toLocaleString('en-IN') + ' a session'}${p.flex ? `<span class="tag">${esc(p.flex)}</span>` : ''}</dd>
+      <dt>Experience</dt><dd>${p.exp} ${p.exp === 1 ? 'year' : 'years'}</dd><dt>Available</dt><dd>${esc(p.avail)}</dd></dl>
+      <div class="acts">${p.phone ? `<a href="${tel(p.phone)}">Call</a>` : ''}${p.email ? `<a href="mailto:${esc(p.email)}">Email</a>` : ''}<a href="${esc(p.li)}" target="_blank" rel="noopener">LinkedIn</a></div></article>`).join('')
+      : `<div class="empty">No one matches those filters. Try “All”, or <a href="#helplines">call a helpline</a> if you need someone now.</div>`;
+    wireImages($('#dir')); }
+  $$('[data-f]').forEach(b => b.addEventListener('click', () => { proFilter = b.dataset.f; proPage = 0; $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderPros(); }));
+  $('#proSearch').addEventListener('input', () => { proPage = 0; renderPros(); });
+  $('#pager').addEventListener('click', e => { const b = e.target.closest('button[data-pg]'); if (!b || b.disabled) return; const v = b.dataset.pg;
+    proPage = v === 'prev' ? proPage - 1 : v === 'next' ? proPage + 1 : +v; renderPros(); $('#find-support').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
+  addEventListener('resize', () => renderPros());
+
+  // ---- helplines ----
+  let lineFilter = 'all', lineAll = false;
+  function renderLines() {
+    const q = $('#lineSearch').value.trim().toLowerCase();
+    const list = LINES.filter(l => (lineFilter !== '247' || l.always) && (!q || (l.name + ' ' + l.desc).toLowerCase().includes(q)));
+    const lim = lineFilter === 'all' && !q && !lineAll; const shown = lim ? list.slice(0, 6) : list;
+    $('#lineMore').hidden = !lim || list.length <= 6; $('#lineMore').textContent = `Show all ${list.length} helplines`;
+    $('#lines').innerHTML = shown.length ? shown.map(l => `<article class="line${l.name.startsWith('Tele-MANAS') ? ' featured' : ''}">
+      <div><h3>${esc(l.name)}</h3><div class="hrs">${esc(l.hrs)}</div></div><p>${esc(l.desc)}</p>
+      <div class="call">${l.nums.map(n => `<a href="${tel(n)}">${esc(n)}</a>`).join('')}</div></article>`).join('')
+      : `<div class="empty">No helpline matches “${esc(q)}”. Tele-MANAS on <a href="tel:14416">14416</a> is free and open 24/7.</div>`; }
+  $$('[data-h]').forEach(b => b.addEventListener('click', () => { lineFilter = b.dataset.h; $$('[data-h]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderLines(); }));
+  $('#lineSearch').addEventListener('input', renderLines);
+  $('#lineMore').addEventListener('click', () => { lineAll = true; renderLines(); });
+
+  // ---- library tabs ----
+  const COVER = { high_functioning_burnout: 10, growing_up_under_watch: 9, the_silent_epidemic: 4, breaking_the_silence: 2, hidden_struggle: 3, why_do_we_lose_credibility: 1, the_pressure_cooker: 5, live_in_the_now: 6, shadows_of_the_mind: 7, toxic_masculinity: 8, the_art_of_doing_nothing: 11 };
+  $('#stories').innerHTML = STORIES.map(([t, slug]) => `<button type="button" class="storyc" data-story="${slug}" aria-haspopup="dialog"><img src="${imgSrc('story' + COVER[slug] + '.jpg')}" alt="" loading="lazy"><span class="t">${esc(t)}</span><span class="by">By ${esc(STORY[slug].author)}</span></button>`).join('');
+  // ---- read stories here, in a large window, instead of leaving the page ----
+  const order = STORIES.map(([, slug]) => slug); let opener = null;
+  function openStory(slug) { const st = STORY[slug]; if (!st) return;
+    $('#rTitle').textContent = st.title; $('#rMeta').textContent = `By ${st.author} · ${st.date}`;
+    const h = $('#rHero'); h.src = imgSrc(st.hero); h.alt = st.alt || '';
+    $('#rText').innerHTML = st.html;
+    const nx = order[(order.indexOf(slug) + 1) % order.length]; $('#rNext').textContent = STORY[nx].title; $('#rNext').onclick = () => openStory(nx);
+    const d = $('#reader'); if (!d.open) { d.showModal(); document.body.classList.add('reading'); } $('#rBody').scrollTop = 0; $('#rClose').focus(); }
+  function closeStory() { const d = $('#reader'); if (d.open) d.close(); }
+  $('#reader').addEventListener('close', () => { document.body.classList.remove('reading'); if (opener) opener.focus(); });
+  $('#rClose').addEventListener('click', closeStory);
+  $('#reader').addEventListener('click', e => { if (e.target === e.currentTarget) closeStory(); });
+  $('#stories').addEventListener('click', e => { const a = e.target.closest('[data-story]'); if (!a) return; e.preventDefault(); opener = a; openStory(a.dataset.story); });
+
+  // ---- forms open the visitor's mail app; nothing is stored ----
+  $('#contactForm').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target);
+    location.href = `mailto:care.akoume@gmail.com?subject=${encodeURIComponent(f.get('subject'))}&body=${encodeURIComponent(f.get('message') + '\n\n' + f.get('name') + ' (' + f.get('email') + ')')}`;
+    const ok = $('#contactOk'); ok.hidden = false; ok.textContent = 'Your mail app should open with the message ready to send.'; });
+  $$('a[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // ---- always-visible section bar: highlights where you are, scrolls itself to keep the active tab in view ----
+  const sections = $$('main section[id]'), links = $$('.secbar a');
+  let current = '';
+  function setActive(id) {
+    if (id === current) return; current = id;
+    links.forEach(a => { const on = a.getAttribute('href') === '#' + id; a.setAttribute('aria-current', String(on));
+      if (on) { const bar = a.closest('ol'); const l = a.offsetLeft - 16; bar.scrollTo({ left: l, behavior: reduced ? 'auto' : 'smooth' }); } });
+    if (history.replaceState) history.replaceState(null, '', id === 'home' ? location.pathname + location.search : '#' + id);
+  }
+  function onScroll() {
+    const head = $('header.top').getBoundingClientRect().bottom + 48; let id = sections[0].id;
+    const nav = el => el.dataset.nav || el.id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= head) id = nav(s);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = nav(sections[sections.length - 1]);
+    setActive(id);
+    const max = document.documentElement.scrollHeight - innerHeight; $('#progress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    $('#totop').classList.toggle('show', scrollY > innerHeight * 0.8);
+  }
+  // keep anchor jumps clear of the sticky header, whatever its height on this screen
+  function headH() { document.documentElement.style.setProperty('--headH', Math.ceil($('header.top').offsetHeight + 16) + 'px'); }
+  headH(); addEventListener('resize', headH);
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
+
+  // ---- voices carousel: one at a time, moves on its own, pauses while you read or hover ----
+  (() => {
+    const slides = $$('#slides .slide'), dots = $('#dots'); let i = 0, timer = null;
+    dots.innerHTML = slides.map((_, k) => `<button type="button" aria-label="Voice ${k + 1} of ${slides.length}"></button>`).join('');
+    const dbs = [...dots.children];
+    function go(n) { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('on', k === i)); dbs.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); }
+    function play() { stop(); if (!reduced) timer = setInterval(() => go(i + 1), 6000); }
+    function stop() { clearInterval(timer); timer = null; }
+    $('#cPrev').addEventListener('click', () => { go(i - 1); play(); }); $('#cNext').addEventListener('click', () => { go(i + 1); play(); });
+    dbs.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
+    const box = $('#voices'); box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', play); box.addEventListener('focusin', stop); box.addEventListener('focusout', play);
+    let sx = null; box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); } sx = null; });
+    go(0); play();
+  })();
+  // ---- Leafy Leap: a tiny endless runner (tap, click or Space to jump) ----
+  (() => {
+    const cv = $('#gCanvas'), ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;
+    const KEY = 'akoume-leap-best';
+    const best = () => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };
+    const saveBest = v => { try { localStorage.setItem(KEY, String(v)); } catch (e) {} };
+    const C = { sky: '#F2F8F4', hill: '#E1EFE6', hill2: '#D3E8DA', ground: '#BFDCC9', line: '#9CCDB0', sprout: '#2E7D5B', leaf: '#6FB48C', thorn: '#5B6B63', dew: '#7CC4E8', cloud: '#FFFFFF', text: '#1C2A23' };
+    let state = 'ready', t = 0, speed = 0, score = 0, hi = best(), y = 0, vy = 0, onGround = true, obs = [], dews = [], clouds = [], next = 0, nextDew = 0, last = 0, flash = 0;
+    const G = 1500, JUMP = 520, groundY = () => H - 26;
+    function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function reset() { t = 0; speed = 230; score = 0; y = 0; vy = 0; onGround = true; obs = []; dews = []; next = 0.9; nextDew = 1.6; clouds = [0.2, 0.55, 0.85].map(f => ({ x: W * f, y: 18 + Math.random() * 30, s: 0.6 + Math.random() * 0.5 })); }
+    function hud() { $('#gScore').textContent = `Score ${Math.floor(score)} · Best ${hi}`; }
+    function jump() {
+      if (state === 'ready' || state === 'over') { reset(); state = 'run'; $('#gHint').textContent = 'Hop the thorns, catch the dewdrops. Each dewdrop is +10.'; return; }
+      if (onGround) { vy = -JUMP; onGround = false; }
+    }
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.focus({ preventScroll: true }); jump(); });
+    cv.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jump(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'run') { state = 'paused'; } });
+    function over() { state = 'over'; if (Math.floor(score) > hi) { hi = Math.floor(score); saveBest(hi); $('#gHint').textContent = `New best: ${hi}! Tap to play again.`; } else $('#gHint').textContent = `Nice run: ${Math.floor(score)}. Tap to play again.`; hud(); }
+    function sprout(x, yy, tt) {
+      const bob = onGround && state === 'run' ? Math.sin(tt * 18) * 1.2 : 0;
+      ctx.save(); ctx.translate(x, yy + bob);
+      ctx.fillStyle = C.sprout; ctx.beginPath(); ctx.ellipse(0, -11, 11, 11, 0, 0, 6.3); ctx.fill();                 // body
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, -14, 3.2, 0, 6.3); ctx.fill(); ctx.fillStyle = C.text; ctx.beginPath(); ctx.arc(5, -14, 1.6, 0, 6.3); ctx.fill(); // eye
+      ctx.fillStyle = C.leaf; ctx.beginPath(); ctx.ellipse(-4, -26, 4, 8, -0.6, 0, 6.3); ctx.fill(); ctx.beginPath(); ctx.ellipse(4, -27, 4, 8, 0.6, 0, 6.3); ctx.fill(); // leaves
+      ctx.restore();
+    }
+    function frame(now) {
+      const dt = Math.min(0.033, (now - last) / 1000 || 0); last = now;
+      if (!W) { requestAnimationFrame(frame); return; }
+      if (state === 'run') {
+        t += dt; speed = Math.min(520, 230 + t * 9); score += dt * speed / 12;
+        vy += G * dt; y += vy * dt; if (y >= 0) { y = 0; vy = 0; onGround = true; }
+        next -= dt; if (next <= 0) { const tall = Math.random() < 0.35; obs.push({ x: W + 20, w: tall ? 16 : 22, h: tall ? 30 : 20 }); next = Math.max(0.7, 1.5 - t * 0.012) + Math.random() * 0.9; }
+        nextDew -= dt; if (nextDew <= 0) { dews.push({ x: W + 20, y: groundY() - (40 + Math.random() * 42), got: false }); nextDew = 1.2 + Math.random() * 1.6; }
+        obs.forEach(o => o.x -= speed * dt); dews.forEach(d => d.x -= speed * dt); clouds.forEach(c => { c.x -= speed * dt * 0.12 * c.s; if (c.x < -60) { c.x = W + 40; c.y = 18 + Math.random() * 30; } });
+        obs = obs.filter(o => o.x > -40); dews = dews.filter(d => d.x > -20 && !d.got);
+        const px = 64, py = groundY() + y;
+        for (const o of obs) if (px + 8 > o.x && px - 8 < o.x + o.w && py > groundY() - o.h + 4) { over(); break; }
+        for (const d of dews) if (Math.abs(d.x - px) < 16 && Math.abs(d.y - (py - 14)) < 20) { d.got = true; score += 10; flash = 0.4; }
+        hud();
+      }
+      flash = Math.max(0, flash - dt);
+      // draw
+      ctx.fillStyle = C.sky; ctx.fillRect(0, 0, W, H);
+      clouds.forEach(c => { ctx.fillStyle = C.cloud; ctx.beginPath(); ctx.ellipse(c.x, c.y, 22 * c.s, 9 * c.s, 0, 0, 6.3); ctx.ellipse(c.x + 14 * c.s, c.y - 5 * c.s, 14 * c.s, 9 * c.s, 0, 0, 6.3); ctx.fill(); });
+      const off = (t * speed * 0.2) % W;
+      ctx.fillStyle = C.hill; for (let k = -1; k < 3; k++) { ctx.beginPath(); ctx.ellipse(k * W * 0.6 - off * 0.5 + 80, groundY() + 10, 120, 46, 0, Math.PI, 0); ctx.fill(); }
+      ctx.fillStyle = C.ground; ctx.fillRect(0, groundY(), W, H - groundY());
+      ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, groundY()); ctx.lineTo(W, groundY()); ctx.stroke();
+      ctx.fillStyle = C.line; for (let gx = -((t * speed) % 40); gx < W; gx += 40) ctx.fillRect(gx, groundY() + 9, 10, 2);
+      dews.forEach(d => { ctx.fillStyle = C.dew; ctx.beginPath(); ctx.moveTo(d.x, d.y - 9); ctx.quadraticCurveTo(d.x + 7, d.y, d.x, d.y + 6); ctx.quadraticCurveTo(d.x - 7, d.y, d.x, d.y - 9); ctx.fill(); });
+      obs.forEach(o => { ctx.fillStyle = C.thorn; const gy = groundY(); ctx.beginPath(); ctx.moveTo(o.x, gy); for (let k = 0; k <= 3; k++) { const xx = o.x + (o.w / 3) * k; ctx.lineTo(xx - o.w / 6, gy - o.h * (k % 2 ? 0.7 : 1)); ctx.lineTo(xx, gy - o.h * 0.35); } ctx.lineTo(o.x + o.w, gy); ctx.closePath(); ctx.fill(); });
+      sprout(64, groundY() + y, now / 1000);
+      if (flash) { ctx.fillStyle = `rgba(124,196,232,${flash})`; ctx.font = '600 14px Figtree, system-ui, sans-serif'; ctx.fillText('+10', 84, groundY() + y - 34); }
+      if (state !== 'run') {
+        ctx.fillStyle = 'rgba(255,255,255,.78)'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = C.text; ctx.textAlign = 'center';
+        ctx.font = '600 17px Figtree, system-ui, sans-serif'; ctx.fillText(state === 'over' ? `Score ${Math.floor(score)}` : state === 'paused' ? 'Paused' : 'Leafy Leap', W / 2, H / 2 - 6);
+        ctx.font = '400 13px Figtree, system-ui, sans-serif'; ctx.fillText(state === 'over' ? 'Tap to play again' : 'Tap or press Space to start', W / 2, H / 2 + 16); ctx.textAlign = 'left';
+      }
+      requestAnimationFrame(frame);
+    }
+    new ResizeObserver(() => { size(); if (state !== 'run') reset(); }).observe(cv); size(); reset(); hud(); requestAnimationFrame(frame);
+  })();
+  renderPros(); renderLines(); wireImages(document); onScroll();
+})();
+
+</script>
 </body>
 </html>
