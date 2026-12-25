@@ -627,11 +627,11 @@ footer.site-footer .social { display: flex; justify-content: flex-end; align-sel
     padding: 0;
     margin-top: 8px; /* small separation from label */
   }
-  /* Hide non-mobile items: Overview, Videos, Newsletter, Helplines, and the separator */
+  /* Hide non-mobile items: Overview, Videos, Helplines, and the separator */
   .nav-links .dropdown-menu .dropdown-sep { display: none; }
   .nav-links .dropdown-menu .dropdown-item:nth-of-type(1),  /* Overview */
   .nav-links .dropdown-menu .dropdown-item:nth-of-type(5),  /* Podcasts & Videos */
-  .nav-links .dropdown-menu .dropdown-item:nth-of-type(7) { /* Helplines */
+  .nav-links .dropdown-menu .dropdown-item:nth-of-type(6) { /* Helplines */
     display: none;
   }
 }
@@ -657,11 +657,11 @@ footer.site-footer .social { display: flex; justify-content: flex-end; align-sel
     margin-top: 2px !important; /* override earlier values */
   }
 
-  /* Keep only: Repository, Psychologists, Blogs, Newsletter (hide Overview, Videos, Helplines) */
+  /* Keep only: Repository, Psychologists, Blogs (hide Overview, Videos, Helplines) */
   .nav-links .dropdown-menu .dropdown-sep { display: none !important; }
   .nav-links .dropdown-menu .dropdown-item:nth-of-type(1),  /* Overview */
   .nav-links .dropdown-menu .dropdown-item:nth-of-type(5),  /* Podcasts & Videos */
-  .nav-links .dropdown-menu .dropdown-item:nth-of-type(7) { /* Helplines */
+  .nav-links .dropdown-menu .dropdown-item:nth-of-type(6) { /* Helplines */
     display: none !important;
   }
 }

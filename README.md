@@ -23,7 +23,7 @@ Akoume-New-Website/
 ├─ about/
 │  └─ index.html                  # About
 ├─ repository/
-│  └─ index.html                  # Repository (Healing grove, Whispering winds, Mindful meadows, Calm waters, Serenity leaves)
+│  └─ index.html                  # Repository (Healing grove, Whispering winds, Mindful meadows, Calm waters)
 ├─ blogs/
 │  ├─ the_silent_epidemic.html
 │  ├─ breaking_the_silence.html
@@ -130,7 +130,8 @@ Akoume-New-Website/
 ## Maintenance
 
 - Analytics: The GA property G-ES2SW6WPST is included in index.html, about/index.html, repository/index.html, and each blog template as needed.
-- Forms: Contact and Newsletter post to Google Forms. To rotate forms, update the action attributes in the forms on index.html and repository/index.html.
+- Forms: the contact form on index.html opens the visitor's mail app.
+- Indexing: about/, repository/ and blogs/ are marked noindex and left out of sitemap.xml. Do not block them in robots.txt, or search engines cannot see the noindex tag.
 - JS:
   - assets/js/main.js handles navigation, copy-to-clipboard, and form success/reset via hidden iframes.
   - assets/js/repository.js powers carousels and data-driven sections with graceful fallback.
