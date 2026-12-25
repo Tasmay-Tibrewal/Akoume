@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btn) {
       btn.addEventListener('click', (e) => {
-        // On touch/mobile (no hover), allow natural link navigation to Overview
+        // On touch/mobile (no hover), allow natural link navigation to the Repository page
         if (!supportsHover) {
           return;
         }
