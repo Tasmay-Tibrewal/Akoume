@@ -331,6 +331,29 @@ section.sub{padding-top:0}
   .rbody{padding:22px 20px calc(34px + env(safe-area-inset-bottom,0px))}
   .rnext .btn{width:100%}
 }
+
+/* responsive: tiny phones, tablets, phones held sideways, tap targets */
+.dir{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.logos li{min-width:0;overflow-wrap:anywhere}
+.logos img{max-width:100%}
+.dots{gap:2px}
+.dots button,.dots button[aria-current="true"]{display:grid;place-items:center;width:28px;height:32px;background:none;border-radius:8px}
+.dots button::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--line)}
+.dots button[aria-current="true"]::before{width:24px;background:var(--green)}
+@media (min-width:561px) and (max-width:900px){.stats{grid-template-columns:repeat(6,1fr)}.stat{grid-column:span 2}.stat:nth-child(4){grid-column:2/span 2}}
+@media (min-width:401px) and (max-width:720px){.logos{grid-template-columns:repeat(6,1fr)}.logos li{grid-column:span 2}.logos li:nth-child(4){grid-column:2/span 2}}
+@media (max-width:400px){.logos{grid-template-columns:1fr 1fr}.logos li:last-child{grid-column:1/-1}.pro dl{grid-template-columns:84px 1fr}.carousel{padding:28px 16px 20px}.cctrl{gap:4px}}
+.cbtn{flex:none}
+@media (max-width:400px){.stat{padding:18px 14px}.dots button{width:22px}.dots button[aria-current="true"]{width:28px}}
+@media (min-width:561px) and (max-width:820px){.game{max-width:none}.hero-vis{max-width:none;aspect-ratio:2/1}}
+@media (max-height:480px) and (orientation:landscape){
+  header.top>.wrap{display:flex;align-items:center;gap:14px}
+  .brandrow{display:contents}
+  .brandrow .btn{order:3;flex:none}
+  .secbar{flex:1;min-width:0}
+  .secbar ol{padding:9px 0}
+  section{padding:48px 0}
+}
 </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ES2SW6WPST"></script>
