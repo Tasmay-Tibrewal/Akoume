@@ -15,6 +15,7 @@ Hosting: GitHub Pages (root of this folder)
 - GitHub Pages ready: .nojekyll, CNAME, 404.html with smart redirects
 - Google Analytics: G-ES2SW6WPST
 Website redesigned, December 2026
+Changes pushed
 ## Repository layout
 
 ```
